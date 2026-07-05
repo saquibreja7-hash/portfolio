@@ -119,14 +119,14 @@ export default function Hero() {
           style={{ fontSize: "clamp(34px, 5.5vw, 60px)", lineHeight: 1.1, letterSpacing: "-0.03em", color: "var(--dark)", marginBottom: 20, fontWeight: 400 }}>
           Communications,{" "}
           <strong style={{ fontWeight: 800, color: "var(--teal)" }}>digital safety</strong>{" "}
-          &amp; product building.
+          &amp; public-interest technology.
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.25 }}
           style={{ fontSize: 16, lineHeight: 1.75, color: "var(--muted)", maxWidth: 520, margin: "0 auto 36px" }}>
-          Project Coordinator at Centre for Social Research. Working on online safety, gender-based violence, trust &amp; safety policy, and public-interest digital products.
+          I help organisations turn complex social issues into clear public communication, stakeholder engagement, and practical digital tools across online safety, gender-based digital harm, child protection, platform governance, events, media monitoring, and survivor-centred product building.
         </motion.p>
 
         {/* CTA */}
@@ -138,8 +138,14 @@ export default function Hero() {
             style={{ background: "var(--teal)", color: "white", fontSize: 13, fontWeight: 600, padding: "12px 28px", borderRadius: 90, textDecoration: "none", display: "flex", alignItems: "center", gap: 8, transition: "opacity 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
             onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>
-            View my work
+            View case studies
             <span style={{ background: "rgba(255,255,255,0.2)", borderRadius: 90, padding: "2px 8px", fontSize: 11 }}>6</span>
+          </a>
+          <a href="/gallery/writing-samples"
+            style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}
+            onMouseEnter={e => (e.currentTarget.style.color = "var(--teal)")}
+            onMouseLeave={e => (e.currentTarget.style.color = "var(--muted)")}>
+            Writing samples →
           </a>
           <a href="#contact"
             style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}

@@ -1,4 +1,5 @@
 import { articles } from "./blog/articles";
+import { caseStudies } from "./work/case-studies";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -23,6 +24,13 @@ export const galleryLinks = [
   { label: "Awareness Campaigns", href: "/gallery/social-media-content?sub=awareness-campaigns", group: "Gallery" },
 ];
 
+export const caseStudyLinks = caseStudies.map((cs) => ({
+  label: cs.title,
+  href: `/work/${cs.slug}`,
+  group: "Case Studies",
+  keywords: [cs.role, cs.category, cs.relevantFor],
+}));
+
 export const blogLinks = articles.map((article) => ({
   label: article.title,
   href: `/blog/${article.slug}`,
@@ -30,4 +38,4 @@ export const blogLinks = articles.map((article) => ({
   keywords: [article.excerpt, article.category, article.author],
 }));
 
-export const commandItems = [...siteSections, ...galleryLinks, ...blogLinks];
+export const commandItems = [...siteSections, ...caseStudyLinks, ...galleryLinks, ...blogLinks];

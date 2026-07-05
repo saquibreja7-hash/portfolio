@@ -3,36 +3,8 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-
-const projects = [
-  {
-    title: "Meri Asmita Platform",
-    category: "Digital Safety Product",
-    org: "Founder & Developer",
-    description: "A trauma-informed platform for NCII survivors with case documentation, legal notice workflows, and platform escalation support.",
-    tags: ["Next.js", "PostgreSQL", "Survivor Safety"],
-    image: "/gallery/meri-asmita-cover.png",
-    link: "https://meriasmita.org",
-  },
-  {
-    title: "Let's Love App",
-    category: "Mobile Product",
-    org: "Founder & Developer",
-    description: "A private couple-space app with chat, memories, goals, dates, and relationship rituals designed for everyday intimacy.",
-    tags: ["React Native", "Firebase", "Play Store"],
-    image: "/gallery/letslove-cover.jpg",
-    link: "https://letslove.jamsaq.in",
-  },
-  {
-    title: "TASI Communications",
-    category: "Event & Policy Communications",
-    org: "Trust & Safety India",
-    description: "Branding, content systems, sponsorship support, and stakeholder messaging for a national trust and safety convening.",
-    tags: ["TASI", "Branding", "Convening"],
-    image: "/gallery/tasi-cover.png",
-    link: "https://trustandsafetyindia.org/",
-  },
-];
+import Link from "next/link";
+import { caseStudies } from "../work/case-studies";
 
 export default function Work() {
   const ref = useRef(null);
@@ -43,43 +15,40 @@ export default function Work() {
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <motion.div className="section-head" initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }}>
           <div>
-            <span className="section-pill">Selected work</span>
-            <h2>My latest works</h2>
+            <span className="section-pill">Case studies</span>
+            <h2>Selected work</h2>
           </div>
-          <p>Products, campaigns, and communications work across Meri Asmita, Let's Love, ACTS, TASI, and CSR.</p>
+          <p>Six case studies across events, policy coordination, outreach, communications, and product building. Each shows role, audience, outputs, and proof.</p>
         </motion.div>
 
         <div className="work-grid">
-          {projects.map((p, i) => (
+          {caseStudies.map((cs, i) => (
             <motion.article
-              key={p.title}
+              key={cs.slug}
               initial={{ opacity: 0, y: 32 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: i * 0.08 }}
               className="work-card"
             >
-              <div className="work-image">
+              <Link href={`/work/${cs.slug}`} className="work-image">
                 <Image
-                  src={p.image}
-                  alt={`${p.title} preview`}
+                  src={cs.image}
+                  alt={`${cs.title} preview`}
                   fill
                   sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
                   style={{ objectFit: "cover" }}
                 />
-                {p.link && (
-                  <a href={p.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.title}`}>
-                    <ArrowUpRight size={18} />
-                  </a>
-                )}
-              </div>
+                <span className="work-open" aria-hidden="true">
+                  <ArrowUpRight size={18} />
+                </span>
+              </Link>
               <div className="work-body">
-                <span>{p.category}</span>
-                <h3>{p.title}</h3>
-                <p className="work-org">{p.org}</p>
-                <p className="work-desc">{p.description}</p>
-                <div>
-                  {p.tags.map(tag => <small key={tag}>{tag}</small>)}
-                </div>
+                <span>{cs.category}</span>
+                <h3>
+                  <Link href={`/work/${cs.slug}`}>{cs.title}</Link>
+                </h3>
+                <p className="work-proof">{cs.proof}</p>
+                <Link href={`/work/${cs.slug}`} className="work-cta">Read case study →</Link>
               </div>
             </motion.article>
           ))}
@@ -138,6 +107,7 @@ export default function Work() {
           background: var(--bg-warm);
           overflow: hidden;
           flex-shrink: 0;
+          display: block;
         }
         .work-image img {
           width: 100%;
@@ -149,7 +119,7 @@ export default function Work() {
         .work-card:hover .work-image img {
           transform: scale(1.04);
         }
-        .work-image a {
+        .work-open {
           position: absolute;
           top: 16px;
           right: 16px;
@@ -161,7 +131,6 @@ export default function Work() {
           display: flex;
           align-items: center;
           justify-content: center;
-          text-decoration: none;
           backdrop-filter: blur(8px);
         }
         .work-body {
@@ -181,38 +150,28 @@ export default function Work() {
         }
         .work-body h3 {
           color: var(--dark);
-          font-size: 25px;
-          line-height: 1.12;
-          letter-spacing: -0.04em;
-          font-weight: 900;
-          margin-bottom: 7px;
+          font-size: 20px;
+          line-height: 1.2;
+          letter-spacing: -0.03em;
+          font-weight: 800;
+          margin-bottom: 8px;
         }
-        .work-org {
-          color: var(--light-text);
-          font-size: 12px;
-          font-weight: 700;
-          margin-bottom: 12px;
+        .work-body h3 a {
+          color: inherit;
+          text-decoration: none;
         }
-        .work-desc {
+        .work-proof {
           color: var(--muted);
           font-size: 14px;
-          line-height: 1.65;
-          margin-bottom: 16px;
+          line-height: 1.6;
+          margin-bottom: 18px;
           flex: 1;
         }
-        .work-body div {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 7px;
-        }
-        .work-body small {
-          background: var(--bg);
-          color: var(--muted);
-          border: 1px solid var(--hairline);
-          border-radius: 999px;
-          padding: 5px 11px;
-          font-size: 11px;
-          font-weight: 700;
+        .work-cta {
+          color: var(--teal);
+          font-size: 13px;
+          font-weight: 800;
+          text-decoration: none;
         }
         @media (max-width: 900px) {
           .work-grid { grid-template-columns: repeat(2, 1fr); }

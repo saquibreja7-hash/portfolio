@@ -44,10 +44,13 @@ export default function About() {
             What do I do?
           </h2>
           <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--muted)", marginBottom: 16 }}>
-            I work at the intersection of communications, digital safety, and social impact, coordinating national events, building survivor support technology, leading outreach programmes, and creating content that reaches thousands.
+            I work at the intersection of communications, digital safety, and public-interest technology. At the Centre for Social Research, I support communications and coordination for trust and safety programmes involving civil society, technology companies, researchers, policymakers, schools, and international partners.
+          </p>
+          <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--muted)", marginBottom: 16 }}>
+            My work usually starts with a hard problem: online gender-based violence, child online safety, platform accountability, digital inclusion, or public trust. I turn that into usable communication: newsletters, social content, web copy, briefing notes, meeting documentation, media monitoring, stakeholder updates, event material, and product flows.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--muted)", marginBottom: 48 }}>
-            Development Studies graduate currently serving as Project Coordinator at Centre for Social Research, New Delhi.
+            Alongside my organisational work, I build tools. Meri Asmita is an open-source platform that helps NCII survivors document incidents, organise evidence, generate structured legal takedown notices, and prepare clearer platform removal requests. That project reflects the kind of work I want to keep doing: practical, careful, and useful to people dealing with real harm.
           </p>
         </motion.div>
 
