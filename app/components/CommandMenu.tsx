@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 type CommandItem = {
@@ -11,6 +12,7 @@ type CommandItem = {
 };
 
 export default function CommandMenu({ items }: { items: CommandItem[] }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -42,7 +44,7 @@ export default function CommandMenu({ items }: { items: CommandItem[] }) {
   function goTo(href: string) {
     setOpen(false);
     setQuery("");
-    window.location.href = href;
+    router.push(href);
   }
 
   return (

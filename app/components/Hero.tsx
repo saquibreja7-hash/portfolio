@@ -1,6 +1,7 @@
 "use client";
 import { motion, useMotionValue, useMotionTemplate, useAnimationFrame } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 function GridPattern({
   offsetX,
@@ -141,12 +142,12 @@ export default function Hero() {
             View case studies
             <span style={{ background: "rgba(255,255,255,0.2)", borderRadius: 90, padding: "2px 8px", fontSize: 11 }}>6</span>
           </a>
-          <a href="/gallery/impact-reports"
+          <Link href="/gallery/impact-reports"
             style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.color = "var(--teal)")}
             onMouseLeave={e => (e.currentTarget.style.color = "var(--muted)")}>
             Impact reports →
-          </a>
+          </Link>
           <a href="#contact"
             style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.color = "var(--teal)")}

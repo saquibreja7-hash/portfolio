@@ -63,8 +63,8 @@ function folderPdfThumbnailUrl(pdfUrl: string, folder: string): string {
   return `${R2_BASE}/${thumbnailFolder}/${encodeURIComponent(thumbnailName)}`;
 }
 
-function SubGrid({ sub, showHeading, initialCount, onImageClick }: {
-  sub: SubCategory; showHeading: boolean; initialCount: number; onImageClick: (img: string) => void;
+function SubGrid({ sub, showHeading, onImageClick }: {
+  sub: SubCategory; showHeading: boolean; onImageClick: (img: string) => void;
 }) {
   const [allImages, setAllImages] = useState<string[]>([]);
   const [videos, setVideos] = useState<string[]>([]);
@@ -136,7 +136,6 @@ function SubGrid({ sub, showHeading, initialCount, onImageClick }: {
         isVideo: false,
       }));
   const allMedia = sub.pdfFolder ? reportMedia : [...regularMedia, ...folderPdfMedia];
-  const shown = allMedia; // all fetched items are shown; server controls the page
 
   const loadMore = async () => {
     if (!hasMore || loadingMore || !nextCursor) return;
@@ -346,7 +345,6 @@ function GalleryDetailInner() {
             key={sub.id}
             sub={sub}
             showHeading={visibleSubs.length > 1}
-            initialCount={activeSub && activeSubs.length > 0 || category.subcategories.length === 1 ? 12 : 6}
             onImageClick={setLightbox}
           />
         ))}
