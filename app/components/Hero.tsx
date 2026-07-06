@@ -133,7 +133,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.36 }}
-          style={{ display: "flex", gap: 10, justifyContent: "center", alignItems: "center", marginBottom: 56 }}>
+          style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", alignItems: "center", marginBottom: 56 }}>
           <a href="#work"
             style={{ background: "var(--teal)", color: "white", fontSize: 13, fontWeight: 600, padding: "12px 28px", borderRadius: 90, textDecoration: "none", display: "flex", alignItems: "center", gap: 8, transition: "opacity 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
@@ -141,11 +141,11 @@ export default function Hero() {
             View case studies
             <span style={{ background: "rgba(255,255,255,0.2)", borderRadius: 90, padding: "2px 8px", fontSize: 11 }}>6</span>
           </a>
-          <a href="/gallery/writing-samples"
+          <a href="/gallery/impact-reports"
             style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.color = "var(--teal)")}
             onMouseLeave={e => (e.currentTarget.style.color = "var(--muted)")}>
-            Writing samples →
+            Impact reports →
           </a>
           <a href="#contact"
             style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}
