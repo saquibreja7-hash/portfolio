@@ -32,6 +32,21 @@ type GalleryResponse = ManifestEntry & {
 
 const MANIFEST = galleryManifest as Record<string, ManifestEntry>;
 
+// Some production edge layers decode the query string twice, turning the
+// encoded "+" in "06_Impact + Reports" into a space. Recover the canonical
+// prefix by comparing space/plus-insensitive forms against known folders.
+function canonicalizePrefix(raw: string): string {
+  const norm = (s: string) => s.replace(/\+/g, " ");
+  const known = [...new Set([...Object.keys(MANIFEST), ...ALLOWED_PREFIXES])]
+    .sort((a, b) => b.length - a.length);
+  for (const key of known) {
+    if (raw.length >= key.length && norm(raw.slice(0, key.length)) === norm(key)) {
+      return key + raw.slice(key.length);
+    }
+  }
+  return raw;
+}
+
 function toUrl(key: string) {
   return `${R2_PUBLIC}/${key.split("/").map(encodeURIComponent).join("/")}`;
 }
@@ -133,8 +148,9 @@ function jsonGallery(data: GalleryResponse, status = 200) {
 }
 
 export async function GET(req: NextRequest) {
-  const prefix = req.nextUrl.searchParams.get("prefix");
-  if (!prefix) return NextResponse.json({ error: "prefix required" }, { status: 400 });
+  const rawPrefix = req.nextUrl.searchParams.get("prefix");
+  if (!rawPrefix) return NextResponse.json({ error: "prefix required" }, { status: 400 });
+  const prefix = canonicalizePrefix(rawPrefix);
 
   if (!ALLOWED_PREFIXES.some((a) => prefix.startsWith(a))) {
     return NextResponse.json({ error: "prefix not allowed" }, { status: 403 });
