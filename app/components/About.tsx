@@ -3,10 +3,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const services = [
-  { label: "Communications", count: "1000+ Assets", color: "white", bg: "var(--teal)", icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" },
-  { label: "Digital Safety", count: "10+ Programmes", color: "white", bg: "var(--amber)", icon: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" },
-  { label: "Product Building", count: "5 Apps + Sites Live", color: "white", bg: "var(--coral)", icon: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" },
-  { label: "Research", count: "10+ Projects", color: "white", bg: "var(--teal)", icon: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" },
+  { label: "Programme Delivery", count: "Scopes, logistics & closure", color: "white", bg: "var(--teal)", icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" },
+  { label: "Stakeholder Operations", count: "Briefings, cadence & follow-through", color: "white", bg: "var(--amber)", icon: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" },
+  { label: "Trust & Safety Operations", count: "Safeguarding, moderation & escalation", color: "white", bg: "var(--coral)", icon: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" },
+  { label: "Product & Process Building", count: "Workflows, tools & live products", color: "white", bg: "var(--teal)", icon: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" },
 ];
 
 export default function About() {
@@ -41,16 +41,16 @@ export default function About() {
         <motion.div initial={{ opacity: 0, x: 30 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.7, delay: 0.15 }}>
           <span style={{ display: "inline-flex", alignItems: "center", minHeight: 34, border: "1px solid var(--hairline)", borderRadius: 999, padding: "0 18px", color: "var(--dark)", fontSize: 13, fontWeight: 700, background: "var(--card)", marginBottom: 20 }}>What I do</span>
           <h2 style={{ fontSize: "clamp(36px, 5vw, 58px)", fontWeight: 900, letterSpacing: "-0.055em", lineHeight: 1.05, color: "var(--dark)", marginBottom: 24 }}>
-            What do I do?
+            How I operate
           </h2>
           <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--muted)", marginBottom: 16 }}>
-            I work at the intersection of communications, digital safety, and public-interest technology. At the Centre for Social Research, I support communications and coordination for trust and safety programmes involving civil society, technology companies, researchers, policymakers, schools, and international partners.
+            I bring structure to complex programmes: defining the next action, keeping stakeholders aligned, tracking dependencies, documenting decisions, and moving work from planning through delivery and follow-up.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--muted)", marginBottom: 16 }}>
-            My work usually starts with a hard problem: online gender-based violence, child online safety, platform accountability, digital inclusion, or public trust. I turn that into usable communication: newsletters, social content, web copy, briefing notes, meeting documentation, media monitoring, stakeholder updates, event material, and product flows.
+            At the Centre for Social Research, I coordinate trust and safety work involving technology companies, policymakers, researchers, civil-society organisations, schools, NGOs, and international partners. Communication is part of the operating system: clear briefs, meeting notes, action trackers, outreach, reporting, and escalation paths.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--muted)", marginBottom: 48 }}>
-            Alongside my organisational work, I build tools. Meri Asmita is an open-source platform that helps NCII survivors document incidents, organise evidence, generate structured legal takedown notices, and prepare clearer platform removal requests. That project reflects the kind of work I want to keep doing: practical, careful, and useful to people dealing with real harm.
+            I also build and ship products. Meri Asmita turns a difficult NCII reporting journey into a privacy-preserving workflow, while Let&apos;s Love is a live consumer app on Google Play. Both sharpen how I think about users, systems, trade-offs, release discipline, and continuous improvement.
           </p>
         </motion.div>
 

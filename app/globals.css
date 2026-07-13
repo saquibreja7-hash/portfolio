@@ -61,6 +61,27 @@ html {
 body { overflow-x: hidden; }
 body { background: var(--bg); color: var(--dark); }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  transform: translateY(-160%);
+  border-radius: 8px;
+  background: var(--dark);
+  color: var(--surface);
+  padding: 10px 14px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+:where(a, button):focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
 ::selection {
   background: var(--teal);
   color: white;

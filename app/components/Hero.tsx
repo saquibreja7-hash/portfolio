@@ -1,7 +1,6 @@
 "use client";
-import { motion, useMotionValue, useMotionTemplate, useAnimationFrame } from "framer-motion";
+import { motion, useMotionValue, useMotionTemplate, useAnimationFrame, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 
 function GridPattern({
   offsetX,
@@ -30,6 +29,7 @@ function GridPattern({
 }
 
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -37,6 +37,7 @@ export default function Hero() {
   const gridOffsetY = useMotionValue(0);
 
   useAnimationFrame(() => {
+    if (shouldReduceMotion) return;
     gridOffsetX.set((gridOffsetX.get() + 0.5) % 40);
     gridOffsetY.set((gridOffsetY.get() + 0.5) % 40);
   });
@@ -52,7 +53,7 @@ export default function Hero() {
       }}
       style={{
         position: "relative",
-        minHeight: "100vh",
+        minHeight: "92vh",
         background: "var(--surface)",
         display: "flex",
         alignItems: "center",
@@ -118,16 +119,15 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
           style={{ fontSize: "clamp(34px, 5.5vw, 60px)", lineHeight: 1.1, letterSpacing: "-0.03em", color: "var(--dark)", marginBottom: 20, fontWeight: 400 }}>
-          Communications,{" "}
-          <strong style={{ fontWeight: 800, color: "var(--teal)" }}>digital safety</strong>{" "}
-          &amp; public-interest technology.
+          I run complex <strong style={{ fontWeight: 800, color: "var(--teal)" }}>trust &amp; safety programmes</strong>{" "}
+          and build the systems behind them.
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.25 }}
           style={{ fontSize: 16, lineHeight: 1.75, color: "var(--muted)", maxWidth: 520, margin: "0 auto 36px" }}>
-          I help organisations turn complex social issues into clear public communication, stakeholder engagement, and practical digital tools across online safety, gender-based digital harm, child protection, platform governance, events, media monitoring, and survivor-centred product building.
+          Operations and Trust &amp; Safety professional coordinating 500+ stakeholder convenings, 100+ school and NGO sessions reaching 1,000+ students, multi-stakeholder coalitions, community programmes, and live safety products.
         </motion.p>
 
         {/* CTA */}
@@ -139,15 +139,15 @@ export default function Hero() {
             style={{ background: "var(--teal)", color: "white", fontSize: 13, fontWeight: 600, padding: "12px 28px", borderRadius: 90, textDecoration: "none", display: "flex", alignItems: "center", gap: 8, transition: "opacity 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
             onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>
-            View case studies
-            <span style={{ background: "rgba(255,255,255,0.2)", borderRadius: 90, padding: "2px 8px", fontSize: 11 }}>6</span>
+            View operations case studies
+            <span style={{ background: "rgba(255,255,255,0.2)", borderRadius: 90, padding: "2px 8px", fontSize: 11 }}>7</span>
           </a>
-          <Link href="/gallery/impact-reports"
+          <a href="/Saquib_Jamil_Operations_Resume.pdf" download
             style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.color = "var(--teal)")}
             onMouseLeave={e => (e.currentTarget.style.color = "var(--muted)")}>
-            Impact reports →
-          </Link>
+            Download resume →
+          </a>
           <a href="#contact"
             style={{ color: "var(--muted)", fontSize: 13, fontWeight: 500, padding: "12px 20px", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.color = "var(--teal)")}
@@ -167,8 +167,8 @@ export default function Hero() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12 }} className="association-grid">
             {[
               ["Centre for Social Research", "Project Coordinator"],
-              ["Trust & Safety India Festival", "Core Team"],
-              ["Alliance for Cyber Trust & Safety", "Secretariat"],
+              ["Trust & Safety India Festival", "Programme Operations"],
+              ["Alliance for Cyber Trust & Safety", "Secretariat Operations"],
             ].map(([org, role]) => (
               <div key={org} style={{ border: "1px solid var(--hairline)", borderRadius: 12, padding: "14px 16px", textAlign: "left", background: "var(--bg)" }}>
                 <span style={{ display: "block", fontSize: 13, fontWeight: 800, color: "var(--dark)", marginBottom: 6 }}>{org}</span>

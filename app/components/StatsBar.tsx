@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 
 const stats = [
-  { value: 1000, suffix: "+", label: "Assets" },
-  { value: 10, suffix: "+", label: "Programmes" },
-  { value: 5, suffix: "", label: "Apps + Sites" },
-  { value: 3, suffix: "", label: "Core Associations" },
+  { value: 500, suffix: "+", label: "Stakeholders" },
+  { value: 100, suffix: "+", label: "Sessions" },
+  { value: 1000, suffix: "+", label: "Students" },
+  { value: 2, suffix: "", label: "Live Products" },
 ];
 
 function useCountUp(target: number, active: boolean, duration = 1200) {

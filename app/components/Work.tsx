@@ -1,66 +1,96 @@
 "use client";
+
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { caseStudies } from "../work/case-studies";
 
 export default function Work() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const featuredCaseStudies = caseStudies.filter(
+    (caseStudy) => caseStudy.slug !== "csr-communications",
+  );
 
   return (
-    <section id="work" style={{ background: "var(--bg)", padding: "110px 60px" }} ref={ref}>
-      <div style={{ maxWidth: 1080, margin: "0 auto" }}>
-        <motion.div className="section-head" initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }}>
-          <div>
-            <span className="section-pill">Case studies</span>
-            <h2>Selected work</h2>
-          </div>
-          <p>Six case studies across events, policy coordination, outreach, communications, and product building. Each shows role, audience, outputs, and proof.</p>
+    <section id="work" className="work-section" ref={ref}>
+      <div className="work-container">
+        <motion.div
+          className="work-heading"
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="section-pill">Selected work</span>
+          <h2>Operations case studies</h2>
+          <p>
+            How I turn complex programmes, stakeholder relationships, community
+            needs, and product ideas into clear, repeatable systems.
+          </p>
         </motion.div>
 
         <div className="work-grid">
-          {caseStudies.map((cs, i) => (
+          {featuredCaseStudies.map((caseStudy, index) => (
             <motion.article
-              key={cs.slug}
-              initial={{ opacity: 0, y: 32 }}
+              key={caseStudy.slug}
+              initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: i * 0.08 }}
+              transition={{ duration: 0.5, delay: index * 0.07 }}
               className="work-card"
             >
-              <Link href={`/work/${cs.slug}`} className="work-image">
-                <Image
-                  src={cs.image}
-                  alt={`${cs.title} preview`}
-                  fill
-                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
-                  style={{ objectFit: "cover" }}
-                />
-                <span className="work-open" aria-hidden="true">
-                  <ArrowUpRight size={18} />
-                </span>
-              </Link>
+              <div className="work-image-wrap">
+                <Link
+                  href={`/work/${caseStudy.slug}`}
+                  className="work-image"
+                  aria-label={`Read ${caseStudy.title} case study`}
+                >
+                  <Image
+                    src={caseStudy.image}
+                    alt={`${caseStudy.title} preview`}
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                    style={{ objectFit: "cover" }}
+                  />
+                </Link>
+              </div>
+
               <div className="work-body">
-                <span>{cs.category}</span>
+                <span className="work-category">{caseStudy.category}</span>
                 <h3>
-                  <Link href={`/work/${cs.slug}`}>{cs.title}</Link>
+                  <Link href={`/work/${caseStudy.slug}`}>{caseStudy.title}</Link>
                 </h3>
-                <p className="work-proof">{cs.proof}</p>
-                <Link href={`/work/${cs.slug}`} className="work-cta">Read case study →</Link>
+                <p className="work-proof">{caseStudy.proof}</p>
+
+                <div className="work-tags" aria-label={`${caseStudy.title} topics`}>
+                  {caseStudy.tags.slice(0, 3).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+
+                <Link href={`/work/${caseStudy.slug}`} className="work-cta">
+                  Read case study <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
               </div>
             </motion.article>
           ))}
         </div>
       </div>
+
       <style>{`
-        .section-head {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
-          gap: 48px;
-          align-items: end;
-          margin-bottom: 42px;
+        .work-section {
+          background: var(--bg);
+          padding: 110px 60px;
+        }
+        .work-container {
+          max-width: 1080px;
+          margin: 0 auto;
+        }
+        .work-heading {
+          max-width: 720px;
+          margin: 0 auto 54px;
+          text-align: center;
         }
         .section-pill {
           display: inline-flex;
@@ -75,86 +105,87 @@ export default function Work() {
           background: var(--card);
           margin-bottom: 20px;
         }
-        .section-head h2 {
-          font-size: clamp(26px, 3.5vw, 36px);
-          line-height: 1.2;
-          letter-spacing: -0.03em;
-          font-weight: 800;
+        .work-heading h2 {
           color: var(--dark);
+          font-size: clamp(32px, 4vw, 44px);
+          font-weight: 800;
+          letter-spacing: -0.035em;
+          line-height: 1.12;
+          margin-bottom: 16px;
         }
-        .section-head p {
+        .work-heading p {
           color: var(--muted);
-          font-size: 17px;
-          line-height: 1.55;
+          font-size: 16px;
+          line-height: 1.65;
+          max-width: 650px;
+          margin: 0 auto;
         }
         .work-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 20px;
+          gap: 24px;
         }
         .work-card {
-          border: 1px solid var(--hairline);
-          border-radius: 16px;
           background: var(--card);
-          overflow: hidden;
-          box-shadow: 0 8px 32px var(--shadow);
+          border: 1px solid var(--hairline);
+          border-radius: 20px;
+          box-shadow: 0 2px 12px var(--shadow);
           display: flex;
           flex-direction: column;
+          overflow: hidden;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .work-card:hover {
+          border-color: color-mix(in srgb, var(--teal) 28%, var(--hairline));
+          box-shadow: 0 14px 34px var(--shadow);
+          transform: translateY(-4px);
+        }
+        .work-card:last-child:nth-child(3n + 1) {
+          grid-column: 2;
+        }
+        .work-image-wrap {
+          padding: 14px 14px 0;
         }
         .work-image {
-          position: relative;
-          aspect-ratio: 3 / 2;
+          aspect-ratio: 16 / 10;
           background: var(--bg-warm);
-          overflow: hidden;
-          flex-shrink: 0;
+          border-radius: 13px;
           display: block;
+          overflow: hidden;
+          position: relative;
         }
         .work-image img {
-          width: 100%;
+          display: block;
           height: 100%;
           object-fit: cover;
-          display: block;
           transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+          width: 100%;
         }
         .work-card:hover .work-image img {
-          transform: scale(1.04);
-        }
-        .work-open {
-          position: absolute;
-          top: 16px;
-          right: 16px;
-          width: 42px;
-          height: 42px;
-          border-radius: 50%;
-          background: rgba(255,255,255,0.86);
-          color: var(--dark);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          backdrop-filter: blur(8px);
+          transform: scale(1.035);
         }
         .work-body {
-          padding: 20px 24px 24px;
-          flex: 1;
           display: flex;
+          flex: 1;
           flex-direction: column;
+          padding: 22px 22px 24px;
         }
-        .work-body > span {
-          display: inline-block;
+        .work-category {
           color: var(--teal);
-          font-size: 11px;
+          font-size: 10px;
           font-weight: 900;
           letter-spacing: 0.08em;
+          line-height: 1.35;
+          margin-bottom: 11px;
           text-transform: uppercase;
-          margin-bottom: 10px;
         }
         .work-body h3 {
           color: var(--dark);
-          font-size: 20px;
-          line-height: 1.2;
-          letter-spacing: -0.03em;
+          font-size: 21px;
           font-weight: 800;
-          margin-bottom: 8px;
+          letter-spacing: -0.03em;
+          line-height: 1.2;
+          margin-bottom: 10px;
         }
         .work-body h3 a {
           color: inherit;
@@ -162,23 +193,73 @@ export default function Work() {
         }
         .work-proof {
           color: var(--muted);
+          flex: 1;
           font-size: 14px;
           line-height: 1.6;
           margin-bottom: 18px;
-          flex: 1;
+        }
+        .work-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 7px;
+          margin-bottom: 22px;
+        }
+        .work-tags span {
+          background: var(--bg);
+          border: 1px solid var(--hairline);
+          border-radius: 7px;
+          color: var(--muted);
+          font-size: 11px;
+          font-weight: 700;
+          line-height: 1;
+          padding: 6px 9px;
         }
         .work-cta {
-          color: var(--teal);
+          align-items: center;
+          color: var(--dark);
+          display: inline-flex;
           font-size: 13px;
           font-weight: 800;
+          gap: 6px;
           text-decoration: none;
+          width: fit-content;
+        }
+        .work-cta:hover {
+          color: var(--teal);
         }
         @media (max-width: 900px) {
-          .work-grid { grid-template-columns: repeat(2, 1fr); }
+          .work-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .work-card:last-child:nth-child(3n + 1) {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: calc(50% - 12px);
+          }
         }
-        @media (max-width: 600px) {
-          .section-head,
-          .work-grid { grid-template-columns: 1fr; }
+        @media (max-width: 640px) {
+          .work-section {
+            padding: 84px 20px;
+          }
+          .work-grid {
+            grid-template-columns: 1fr;
+          }
+          .work-card:last-child:nth-child(3n + 1) {
+            grid-column: auto;
+            width: 100%;
+          }
+          .work-heading {
+            margin-bottom: 36px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .work-card,
+          .work-image img {
+            transition: none;
+          }
+          .work-card:hover {
+            transform: none;
+          }
         }
       `}</style>
     </section>

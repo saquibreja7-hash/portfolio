@@ -16,16 +16,16 @@ export default function Home() {
     <div style={{ position: "relative" }}>
       <Nav />
       <StatsBar />
-      <main>
+      <main id="main-content">
         <Hero />
         <ProofStrip />
-        <About />
-        <Education />
-        <Experience />
         <Work />
-        <Gallery />
-        <Writing />
+        <About />
+        <Experience />
+        <Education />
         <HiringTeams />
+        <Writing />
+        <Gallery />
         <Contact />
       </main>
     </div>

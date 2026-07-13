@@ -7,13 +7,13 @@ const experience = [
     period: "2025 - Now",
     org: "Centre for Social Research",
     role: "Project Coordinator, Trust & Safety",
-    desc: "Coordinating national trust and safety work across TASI, ACTS, policy outreach, sponsorship conversations, and multi-stakeholder programming.",
+    desc: "Coordinate national trust and safety operations across TASI and ACTS, including stakeholder workflows, action tracking, programme logistics, partner follow-up, briefing materials, and multi-stakeholder delivery.",
   },
   {
     period: "2024 - 2025",
     org: "Centre for Social Research",
     role: "Communication Associate",
-    desc: "Led digital communications, school outreach, newsletters, social content systems, and campaign operations for child online safety and programme visibility.",
+    desc: "Led school and partner outreach, session planning, consent and evaluation workflows, reporting, and campaign operations for child online safety and programme delivery.",
   },
   {
     period: "2023",
@@ -25,7 +25,7 @@ const experience = [
     period: "2022 - Now",
     org: "Samsung India",
     role: "Community Brand Ambassador",
-    desc: "Moderated the Samsung Members community, supported digital campaigns for product launches, and represented community users across brand events.",
+    desc: "Managed 20+ community campaigns, represented users at 10+ product launches, and channelled recurring feedback to platform and product teams.",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function Experience() {
             <span className="section-pill">Experience</span>
             <h2>A yearly snapshot of my professional growth</h2>
           </div>
-          <p>Work across communications, research, digital safety, community operations, and stakeholder coordination.</p>
+          <p>Experience across programme delivery, stakeholder operations, digital safety, community operations, research, and product-adjacent execution.</p>
         </motion.div>
 
         <div className="experience-table">

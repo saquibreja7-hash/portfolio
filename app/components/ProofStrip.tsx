@@ -5,28 +5,28 @@ import Link from "next/link";
 
 const evidence = [
   {
-    text: "Supported communications and coordination for TASI 2026, a 500+ stakeholder trust and safety convening.",
+    text: "Coordinate programme operations for TASI 2026, a national 500+ stakeholder trust and safety convening.",
     href: "/work/tasi-2026",
   },
   {
-    text: "Served as Secretariat for ACTS, coordinating communication across civil society, technology, policy, and research stakeholders.",
+    text: "Operate ACTS secretariat workflows across civil society, technology, policy, and research stakeholders.",
     href: "/work/acts-secretariat",
   },
   {
-    text: "Led GroSafe India outreach with schools and partners on child online safety.",
+    text: "Contributed to 100+ digital-safety sessions across schools and NGOs, reaching 1,000+ students.",
     href: "/work/grosafe-india",
   },
   {
-    text: "Built Meri Asmita, an open-source survivor support tool for NCII documentation and takedown preparation.",
+    text: "Built Meri Asmita, selected for Cloudflare for Startups with infrastructure credits for secure deployment.",
     href: "/work/meri-asmita",
   },
   {
-    text: "Produced media monitoring, coverage summaries, newsletters, stakeholder updates, briefing notes, and event documentation at CSR.",
-    href: "/work/csr-communications",
+    text: "Managed 20+ Samsung Members campaigns and represented community users at 10+ product launches.",
+    href: "/work/samsung-members",
   },
   {
     text: "Built and shipped Let's Love, a private couple-space app live on the Play Store with chat, memories, goals, and relationship rituals.",
-    href: "https://letslove.jamsaq.in",
+    href: "/work/lets-love",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function ProofStrip() {
           transition={{ duration: 0.5 }}
           style={{ fontSize: 11, fontWeight: 900, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--teal)", marginBottom: 22 }}
         >
-          Selected evidence
+          Selected operational evidence
         </motion.p>
         <div className="proof-grid">
           {evidence.map((item, i) => (

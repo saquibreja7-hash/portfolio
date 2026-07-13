@@ -5,39 +5,39 @@ import Link from "next/link";
 
 const roleTypes = [
   {
-    label: "Social media & editorial",
+    label: "Operations, programmes & trust and safety",
     links: [
-      { text: "Social Media Content", href: "/gallery/social-media-content" },
-      { text: "Writing Samples", href: "/gallery/writing-samples" },
-      { text: "CSR Communications", href: "/work/csr-communications" },
-      { text: "TASI Event Communications", href: "/gallery/social-media-content?sub=tasi-event-communications" },
+      { text: "TASI 2026", href: "/work/tasi-2026" },
+      { text: "ACTS Secretariat", href: "/work/acts-secretariat" },
+      { text: "GroSafe India", href: "/work/grosafe-india" },
+      { text: "Operations Resume", href: "/Saquib_Jamil_Operations_Resume.pdf" },
     ],
   },
   {
-    label: "Policy & stakeholder",
+    label: "Product & community operations",
+    links: [
+      { text: "Meri Asmita", href: "/work/meri-asmita" },
+      { text: "Let's Love", href: "/work/lets-love" },
+      { text: "Samsung Members", href: "/work/samsung-members" },
+      { text: "Product Portfolio", href: "/#work" },
+    ],
+  },
+  {
+    label: "Policy & stakeholder coordination",
     links: [
       { text: "ACTS Secretariat", href: "/work/acts-secretariat" },
       { text: "TASI 2026", href: "/work/tasi-2026" },
       { text: "Impact & Reports", href: "/gallery/impact-reports" },
-      { text: "Writing Samples", href: "/gallery/writing-samples" },
+      { text: "Trust & Safety Writing", href: "/blog" },
     ],
   },
   {
-    label: "Gender & digital rights",
+    label: "Communications & editorial",
     links: [
-      { text: "Meri Asmita", href: "/work/meri-asmita" },
-      { text: "GroSafe India", href: "/work/grosafe-india" },
-      { text: "Awareness Campaigns", href: "/gallery/social-media-content?sub=awareness-campaigns" },
-      { text: "Writing on Gender & Safety", href: "/blog" },
-    ],
-  },
-  {
-    label: "Programme & project coordination",
-    links: [
-      { text: "TASI 2026", href: "/work/tasi-2026" },
-      { text: "ACTS Secretariat", href: "/work/acts-secretariat" },
-      { text: "GroSafe India", href: "/work/grosafe-india" },
       { text: "CSR Communications", href: "/work/csr-communications" },
+      { text: "Social Media Content", href: "/gallery/social-media-content" },
+      { text: "Writing Samples", href: "/gallery/writing-samples" },
+      { text: "Impact & Reports", href: "/gallery/impact-reports" },
     ],
   },
 ];
@@ -57,7 +57,7 @@ export default function HiringTeams() {
             Start with what&apos;s relevant to your role
           </h2>
           <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.6, maxWidth: 560 }}>
-            Shortcuts to the case studies and samples that map to the role you&apos;re hiring for.
+            Start with the operating evidence, products, and domain work most relevant to the role you&apos;re hiring for.
           </p>
         </motion.div>
 

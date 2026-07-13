@@ -20,8 +20,8 @@ export default function Education() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} style={{ background: "var(--bg)", padding: "0 60px 110px" }}>
-      <div style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+    <section ref={ref} style={{ background: "var(--bg)", padding: "24px 20px 110px" }}>
+      <div className="education-grid" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
 
         {/* Education card */}
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }}>
@@ -63,7 +63,18 @@ export default function Education() {
         </motion.div>
 
       </div>
-      <style>{`@media (max-width: 640px) { section > div { grid-template-columns: 1fr !important; } }`}</style>
+      <style>{`
+        .education-grid {
+          max-width: 1160px !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        @media (max-width: 640px) {
+          .education-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

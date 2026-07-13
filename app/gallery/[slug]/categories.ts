@@ -49,11 +49,11 @@ export const categories: Record<string, Category> = {
   },
   "impact-reports": {
     title: "Impact & Reports",
-    subtitle: "12 Documents",
+    subtitle: "7 Documents",
     description: "Annual reports, impact assessments, and organizational reports documenting programme outcomes and research findings.",
     color: "var(--teal)",
     subcategories: [
-      { name: "All Reports", id: "all", folder: "06_Impact + Reports/thumbnails", pdfFolder: "06_Impact + Reports", count: 12, color: "var(--teal)" },
+      { name: "All Reports", id: "all", folder: "06_Impact + Reports/thumbnails", pdfFolder: "06_Impact + Reports", count: 7, color: "var(--teal)" },
     ],
   },
 };

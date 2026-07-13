@@ -10,15 +10,10 @@ const THUMBNAIL_TO_PDF: Record<string, string> = {
   "16 Days of Actvism.png": "16 Days Of Activism Toolkit.pdf",
   "Copy of Final Annual Report 2024 (Flyer (A4)) (9).png": "Annual Report 2024.pdf",
   "Copy of TASI 2026 Brochure.png": "TASI 2026 Brochure.pdf",
-  "Newsletter I  2025 (1).png": "Newsletter I  2025.pdf",
   "TASI Event Report 2025 (8).png": "TASI Event Report 2025.pdf",
   "Key Takeaways (1).png": "Takeaways from AI Impact Summit 2026.pdf",
   "Key Takeaways from AI Impact Summit 2026.png": "AI Impact Summit Quotes.pdf",
   "CSR Annual Report 2025.png": "CSR Annual Report 2025.pdf",
-  "Email Newsletter.png": "Email Newsletter.pdf",
-  "Newsletter II  2025.png": "Newsletter II  2025.pdf",
-  "Newsletter III  2025.png": "Newsletter III  2025.pdf",
-  "Newsletter Q I  2026.png": "Newsletter Q I  2026 (3).pdf",
 };
 
 const PDF_TO_THUMBNAIL = Object.fromEntries(
@@ -29,6 +24,10 @@ const R2_BASE = "https://pub-c4c57fdf67d242f582ba15043d5ade5c.r2.dev";
 
 function fileNameFromUrl(url: string): string {
   return decodeURIComponent(url.split("/").pop() || "");
+}
+
+function isNewsletter(url: string): boolean {
+  return fileNameFromUrl(url).toLowerCase().includes("newsletter");
 }
 
 function thumbnailToPdfUrl(thumbnailUrl: string, availablePdfs: string[]): string | null {
@@ -89,10 +88,12 @@ function SubGrid({ sub, showHeading, onImageClick }: {
       // Impact & Reports: small set, fetch everything at once
       Promise.all([
         fetchAll(sub.folder + "/").then(data => {
-          setAllImages(data.urls || []);
+          setAllImages((data.urls || []).filter((url: string) => !isNewsletter(url)));
           setVideos(data.videos || []);
         }),
-        fetchAll(sub.pdfFolder + "/").then(data => { setPdfs(data.pdfs || []); }),
+        fetchAll(sub.pdfFolder + "/").then(data => {
+          setPdfs((data.pdfs || []).filter((url: string) => !isNewsletter(url)));
+        }),
       ])
         .then(() => setLoading(false))
         .catch(() => { setError(true); setLoading(false); });

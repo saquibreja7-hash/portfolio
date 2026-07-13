@@ -81,12 +81,29 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
 
         <section>
-          <h2>Context</h2>
+          <h2>Operating context</h2>
           <p>{cs.context}</p>
         </section>
 
         <section>
-          <h2>What I did</h2>
+          <h2>Operational challenge</h2>
+          <p>{cs.operationalChallenge}</p>
+        </section>
+
+        <section>
+          <h2>Workflow</h2>
+          <ol className="cs-workflow">
+            {cs.workflow.map((item, index) => (
+              <li key={item}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {item}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h2>What I owned</h2>
           <ul>
             {cs.whatIDid.map((item) => (
               <li key={item}>{item}</li>
@@ -95,12 +112,24 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
 
         <section>
-          <h2>Proof</h2>
+          <h2>Outcome</h2>
+          <p>{cs.outcome}</p>
+        </section>
+
+        <section>
+          <h2>Proof and scale</h2>
           <ul>
             {cs.proofPoints.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
+        </section>
+
+        <section>
+          <h2>Tools and operating artefacts</h2>
+          <div className="cs-tools">
+            {cs.tools.map((tool) => <span key={tool}>{tool}</span>)}
+          </div>
         </section>
 
         <section>
@@ -258,6 +287,45 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           color: var(--muted);
           margin-bottom: 8px;
         }
+        .cs-workflow {
+          list-style: none;
+          padding: 0 !important;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .cs-workflow li {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin: 0 !important;
+          border: 1px solid var(--hairline);
+          border-radius: 12px;
+          background: var(--card);
+          padding: 13px 15px;
+          font-size: 14px !important;
+          line-height: 1.45 !important;
+        }
+        .cs-workflow li span {
+          color: var(--teal);
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: 0.08em;
+        }
+        .cs-tools {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .cs-tools span {
+          border: 1px solid var(--hairline);
+          border-radius: 999px;
+          background: var(--card);
+          color: var(--muted);
+          padding: 7px 12px;
+          font-size: 12px;
+          font-weight: 700;
+        }
         .cs-external {
           display: inline-block;
           margin-top: 12px;
@@ -319,7 +387,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         @media (max-width: 760px) {
           .cs-nav-links { display: none; }
           .cs-body { padding-left: 24px; padding-right: 24px; }
-          .cs-facts, .cs-more-grid { grid-template-columns: 1fr; }
+          .cs-facts, .cs-more-grid, .cs-workflow { grid-template-columns: 1fr; }
         }
       `}</style>
     </main>

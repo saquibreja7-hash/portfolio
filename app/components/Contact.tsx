@@ -18,10 +18,10 @@ export default function Contact() {
             style={{ textAlign: "center", maxWidth: 600, margin: "0 auto" }}>
             <p style={{ display: "inline-flex", alignItems: "center", minHeight: 34, border: "1px solid var(--hairline)", borderRadius: 999, padding: "0 18px", color: "var(--dark)", fontSize: 13, fontWeight: 700, background: "var(--card)", marginBottom: 20 }}>Get In Touch</p>
             <h2 style={{ fontSize: "clamp(36px, 5vw, 58px)", fontWeight: 900, letterSpacing: "-0.055em", lineHeight: 1.05, color: "var(--dark)", marginBottom: 20 }}>
-              Got a Vision? Let&apos;s Bring It to Life!
+              Looking for an operator who can bring structure to complex work?
             </h2>
             <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--muted)", marginBottom: 36 }}>
-              I&apos;m always excited to collaborate on new and innovative projects. Whether you&apos;re starting from scratch or refining an existing idea.
+              I&apos;m interested in operations, programme, trust and safety, community, partnerships, and product-operations roles in technology and mission-driven organisations.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <a href={`mailto:${email}`}
@@ -37,6 +37,10 @@ export default function Contact() {
                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "var(--hairline)"; }}>
                 LinkedIn
               </a>
+              <a href="/Saquib_Jamil_Operations_Resume.pdf" download
+                style={{ background: "transparent", color: "var(--dark)", fontSize: 14, fontWeight: 600, padding: "14px 32px", borderRadius: 90, textDecoration: "none", border: "1px solid var(--hairline)" }}>
+                Download Resume
+              </a>
             </div>
           </motion.div>
         </div>
@@ -51,7 +55,7 @@ export default function Contact() {
             <div>
               <span style={{ fontSize: 20, fontWeight: 800, color: "var(--teal)", letterSpacing: "-0.02em" }}>Saquib.</span>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", marginTop: 8, maxWidth: 260, lineHeight: 1.6 }}>
-                Communications & Digital Safety professional based in New Delhi.
+                Operations & Trust and Safety professional based in New Delhi.
               </p>
             </div>
 
@@ -83,7 +87,7 @@ export default function Contact() {
 
           {/* Copyright bar */}
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", padding: "20px 0", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)" }}>© 2025 Saquib Jamil</span>
+            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)" }}>© 2026 Saquib Jamil</span>
             <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)" }}>JAMSAQ STUDIO</span>
           </div>
         </div>

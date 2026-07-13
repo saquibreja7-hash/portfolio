@@ -10,22 +10,22 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Saquib Jamil - Communications & Digital Safety",
+    default: "Saquib Jamil - Operations & Trust and Safety",
     template: "%s | Saquib Jamil",
   },
-  description: "Portfolio of Saquib Jamil - communications professional, digital safety advocate, and product builder.",
+  description: "Operations and Trust & Safety professional coordinating multi-stakeholder programmes, community operations, digital-safety initiatives, and live technology products.",
   authors: [{ name: "Saquib Jamil" }],
   openGraph: {
     type: "website",
     siteName: "Saquib Jamil",
-    title: "Saquib Jamil - Communications & Digital Safety",
-    description: "Portfolio of Saquib Jamil - communications professional, digital safety advocate, and product builder.",
+    title: "Saquib Jamil - Operations & Trust and Safety",
+    description: "Operations and Trust & Safety professional coordinating multi-stakeholder programmes, community operations, digital-safety initiatives, and live technology products.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saquib Jamil - Communications & Digital Safety",
-    description: "Portfolio of Saquib Jamil - communications professional, digital safety advocate, and product builder.",
+    title: "Saquib Jamil - Operations & Trust and Safety",
+    description: "Operations and Trust & Safety professional coordinating multi-stakeholder programmes, community operations, digital-safety initiatives, and live technology products.",
   },
 };
 
@@ -46,6 +46,11 @@ const personSchema = {
     "Online Safety",
     "Gender Justice",
     "Product Building",
+    "Operations",
+    "Programme Operations",
+    "Community Operations",
+    "Stakeholder Operations",
+    "Product Operations",
   ],
 };
 
@@ -53,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
       <body>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

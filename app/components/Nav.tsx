@@ -8,7 +8,7 @@ const phone = "+91 7011925439";
 const links = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#work" },
+  { label: "Case Studies", href: "#work" },
   { label: "Gallery", href: "#gallery" },
   { label: "Writing", href: "#writing" },
   { label: "Contact", href: "#contact" },
@@ -46,7 +46,7 @@ export default function Nav() {
 
   return (
     <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: "color-mix(in srgb, var(--bg) 92%, transparent)", backdropFilter: "blur(14px)", borderBottom: "1px solid var(--hairline)" }}>
-      <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 40px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
+      <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
 
         {/* Left — name brand */}
         <a href="#" style={{ fontSize: 20, fontWeight: 700, color: "var(--teal)", textDecoration: "none", letterSpacing: "-0.02em" }}>
@@ -80,6 +80,7 @@ export default function Nav() {
             </button>
           </div>
           <button onClick={toggleDark}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             style={{ width: 36, height: 36, borderRadius: "50%", background: "var(--hairline)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "background 0.2s" }}
             title={dark ? "Switch to light mode" : "Switch to dark mode"}
             onMouseEnter={e => (e.currentTarget.style.background = "var(--teal-light)")}
@@ -89,6 +90,10 @@ export default function Nav() {
           <a href={`tel:${phone.replace(/\s/g, "")}`} title={phone}
             style={{ width: 36, height: 36, borderRadius: "50%", background: "var(--teal)", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
             <Phone size={14} color="white" />
+          </a>
+          <a href="/Saquib_Jamil_Operations_Resume.pdf" download
+            style={{ minHeight: 36, borderRadius: 90, background: "var(--dark)", color: "var(--surface)", display: "inline-flex", alignItems: "center", padding: "0 15px", textDecoration: "none", fontSize: 11, fontWeight: 800 }}>
+            Resume
           </a>
         </div>
 
@@ -122,6 +127,10 @@ export default function Nav() {
           <a href={`mailto:${email}`}
             style={{ display: "block", textAlign: "center", marginTop: 12, fontSize: 13, color: "var(--muted)", textDecoration: "none" }}>
             {email}
+          </a>
+          <a href="/Saquib_Jamil_Operations_Resume.pdf" download
+            style={{ display: "block", textAlign: "center", marginTop: 12, minHeight: 46, lineHeight: "46px", borderRadius: 90, background: "var(--dark)", color: "var(--surface)", textDecoration: "none", fontSize: 14, fontWeight: 800 }}>
+            Download Resume
           </a>
         </div>
       )}
