@@ -2,9 +2,9 @@
 import { useEffect, useState } from "react";
 
 const stats = [
-  { value: 500, suffix: "+", label: "Stakeholders" },
+  { value: 600, suffix: "+", label: "Planned stakeholders" },
   { value: 100, suffix: "+", label: "Sessions" },
-  { value: 1000, suffix: "+", label: "Students" },
+  { value: 2000, suffix: "+", label: "Students reached" },
   { value: 2, suffix: "", label: "Live Products" },
 ];
 

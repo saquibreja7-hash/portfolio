@@ -5,15 +5,15 @@ import Link from "next/link";
 
 const evidence = [
   {
-    text: "Coordinate programme operations for TASI 2026, a national 500+ stakeholder trust and safety convening.",
+    text: "Coordinate programme operations for TASI 2026, a planned national 600+ stakeholder trust and safety convening on 14-15 October in New Delhi.",
     href: "/work/tasi-2026",
   },
   {
-    text: "Operate ACTS secretariat workflows across civil society, technology, policy, and research stakeholders.",
+    text: "Operate the ACTS secretariat: cadence, action tracking and briefing outputs across 16 member organisations.",
     href: "/work/acts-secretariat",
   },
   {
-    text: "Contributed to 100+ digital-safety sessions across schools and NGOs, reaching 1,000+ students.",
+    text: "Supported 100+ digital-safety sessions across schools and NGOs, reaching 2,000+ students aged 13-17.",
     href: "/work/grosafe-india",
   },
   {
@@ -27,6 +27,10 @@ const evidence = [
   {
     text: "Built and shipped Let's Love, a private couple-space app live on the Play Store with chat, memories, goals, and relationship rituals.",
     href: "/work/lets-love",
+  },
+  {
+    text: "Built and run the official TASI 2026 platform, with registration, ticketing, QR check-in and an admin console; 10,000+ impressions so far.",
+    href: "/work/tasi-2026",
   },
 ];
 

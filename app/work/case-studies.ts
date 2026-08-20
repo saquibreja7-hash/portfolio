@@ -26,33 +26,34 @@ export const caseStudies: CaseStudy[] = [
     category: "Programme & Event Operations",
     role: "Programme Operations and Stakeholder Coordination",
     audience: "Civil society, technology companies, policy stakeholders, researchers, public sector",
-    outputs: "Speaker workflows, planning calls, partner follow-up, briefing notes, run-of-show, documentation",
-    proof: "500+ stakeholder convening",
+    outputs: "Speaker workflows, sponsor correspondence, briefing notes, run-of-show, registration and check-in operations",
+    proof: "Planned 600+ stakeholder national convening",
     context:
-      "TASI 2026 is a national trust and safety convening expected to bring together 500+ stakeholders across civil society, technology, policy, research, and public-sector communities.",
+      "TASI 2026 is a national trust and safety convening planned for 14-15 October 2026 in New Delhi, bringing together 600+ stakeholders across technology companies, government, civil society and academia.",
     operationalChallenge:
       "Keep a large, mixed stakeholder network aligned while turning programming decisions into speaker communication, briefing material, event logistics, and reliable follow-through.",
     workflow: [
-      "Planning calls and decision capture",
-      "Speaker and partner correspondence",
-      "Briefing material and run-of-show preparation",
-      "Roundtable logistics and event documentation",
-      "Post-event follow-up and closure",
+      "Planning calls, decision capture and sponsor-pipeline coordination",
+      "Speaker briefs, correspondence and follow-up",
+      "Briefing material, programme and run-of-show preparation",
+      "Registration, ticketing and QR check-in platform operations",
+      "Event documentation, post-event follow-up and closure",
     ],
     whatIDid: [
-      "Supported speaker coordination, planning calls, stakeholder correspondence, outreach material, roundtable logistics, run-of-show preparation, documentation, and post-event follow-up.",
-      "Drafted and supported newsletters, web copy, stakeholder updates, briefing notes, meeting notes, and event documentation.",
-      "Helped translate complex issues such as platform governance, child online safety, digital rights, and gender-based digital harm into communication for mixed audiences.",
+      "Coordinate speaker workflows, briefing notes and sponsor correspondence across a multi-tier pipeline that includes technology and platform companies.",
+      "Built, shipped and run trustandsafetyindia.org, owning the platform from requirements and launch through production support. It covers registration, ticketing, badge QR check-in, speakers, programme, exhibition, press kit and an admin console.",
+      "Translate complex issues including platform governance, child online safety, digital rights and gender-based digital harm into useful material for mixed stakeholder audiences.",
     ],
     proofPoints: [
-      "500+ stakeholder convening.",
-      "Multi-stakeholder audience across civil society, technology, policy, research, and public-sector communities.",
+      "Planned 600+ stakeholder convening on 14-15 October 2026 in New Delhi.",
+      "Official TASI platform has received 10,000+ impressions.",
+      "Multi-stakeholder audience across technology, government, civil society and academia.",
     ],
     outcome:
-      "Built continuity from TASI 2025 into the 2026 edition by carrying forward stakeholder relationships, programme knowledge, and repeatable coordination workflows.",
+      "Building the operating system for TASI 2026: stakeholder coordination, programme delivery, and a production platform that carries the event journey from registration to on-site check-in.",
     tools: ["Stakeholder trackers", "Briefing notes", "Run-of-show", "Meeting documentation", "Partner updates"],
     relevantFor:
-      "Events, media and editorial coordination, public engagement, stakeholder communications, programme support, policy communications.",
+      "Programme operations, events, stakeholder coordination, trust and safety, public engagement, policy communications and product operations.",
     tags: ["TASI", "Events", "Stakeholder Comms"],
     image: "/gallery/tasi-cover.png",
     link: "https://trustandsafetyindia.org/",
@@ -64,9 +65,9 @@ export const caseStudies: CaseStudy[] = [
     role: "Secretariat Operations",
     audience: "Civil society, technology, policy, research, and international stakeholders",
     outputs: "Meeting cadence, action tracking, partner communication, briefing materials, coalition documentation",
-    proof: "Secretariat for a multi-stakeholder trust and safety alliance",
+    proof: "Secretariat operations across 16 member organisations",
     context:
-      "ACTS (Alliance for Cyber Trust and Safety, India) is a multi-stakeholder alliance focused on trust and safety in India, bringing together civil society, technology, policy, research, and international stakeholders.",
+      "ACTS (Alliance for Cyber Trust and Safety) is India's first multi-stakeholder cyber trust and safety coalition, co-founded by the Centre for Social Research and The Dialogue. Its 16 member organisations include CRY, Breakthrough, Feminism in India and Red Dot Foundation.",
     operationalChallenge:
       "Create enough structure for a distributed alliance to retain context, assign next steps, and keep collaboration moving across organisations with different priorities.",
     workflow: [
@@ -76,13 +77,14 @@ export const caseStudies: CaseStudy[] = [
       "Briefing and public-facing output coordination",
     ],
     whatIDid: [
-      "Coordinated stakeholder communication, meeting outputs, partner follow-up, briefing materials, and public-facing updates.",
-      "Helped keep a distributed stakeholder network aligned through notes, follow-ups, and structured communication.",
-      "Supported communication around online safety, digital rights, platform governance, and public policy.",
+      "Run meeting cadence and action tracking across a 16-member network with different institutional priorities.",
+      "Write briefing documents and position papers for coalition use, alongside stakeholder correspondence and follow-up.",
+      "Maintain the operating layer that turns discussions on online safety, platform governance and public policy into documented next steps.",
     ],
     proofPoints: [
-      "Secretariat role for a multi-stakeholder trust and safety alliance.",
-      "Regular coordination across civil society, technology, policy, and research stakeholders.",
+      "Secretariat role across 16 member organisations.",
+      "Co-founded by CSR and The Dialogue.",
+      "Regular coordination across civil society, technology, policy and research stakeholders.",
     ],
     outcome:
       "Maintained the coordination layer that turns alliance discussions into documented actions, partner follow-through, and usable coalition outputs.",
@@ -99,30 +101,29 @@ export const caseStudies: CaseStudy[] = [
     role: "School and Partner Operations Lead",
     audience: "Schools, partners, and community-facing stakeholders",
     outputs: "School pipeline, proposals, follow-up, consent and assent, scheduling, evaluation, documentation",
-    proof: "60-minute teacher-led programme for learners aged 13-17 across four regions",
+    proof: "100+ digital-safety sessions reaching 2,000+ students aged 13-17",
     context: "GroSafe India is a child online safety pilot involving schools, NGOs, teachers, students, and implementation partners.",
     operationalChallenge:
       "Move schools from first contact to a safeguarding-aware session while coordinating proposals, stakeholder expectations, participant readiness, consent, assent, scheduling, and evaluation.",
     workflow: [
-      "School and partner list",
-      "Outreach and follow-up",
-      "Proposal and participation confirmation",
-      "Consent, assent, and session scheduling",
+      "Priority-school list and outreach pipeline",
+      "Proposals, principal deck and follow-up",
+      "Bilingual consent materials and session scheduling",
       "Teacher-led delivery and post-session evaluation",
       "Documentation and reporting",
     ],
     whatIDid: [
-      "Managed school communication, proposals, partner follow-up, session planning, participant coordination, and documentation.",
-      "Prepared outreach material and communication support for schools and stakeholders.",
-      "Helped communicate child online safety in a way that was practical for school-facing audiences.",
+      "Led school outreach across approximately 100 priority CBSE schools in Delhi NCR, including proposals, principal-facing material, follow-up and implementation tracking.",
+      "Supported delivery of 100+ digital-safety sessions reaching 2,000+ students aged 13-17.",
+      "Prepared bilingual consent materials and practical child-online-safety communication for school-facing audiences.",
     ],
     proofPoints: [
-      "60-minute teacher-led, browser-based session design.",
-      "Safeguarding-aware delivery for learners aged 13-17.",
-      "Implementation activity across Delhi NCR, Rajasthan, Uttar Pradesh, and Uttarakhand.",
+      "100+ digital-safety sessions reaching 2,000+ students aged 13-17.",
+      "Outreach pipeline across approximately 100 priority CBSE schools in Delhi NCR.",
+      "Teacher-led programme delivered with GroSafe, TU Dublin, ISPCC and Research Ireland.",
     ],
     outcome:
-      "Created a repeatable outreach-to-delivery pathway for child online safety programming while supporting wider digital-safety delivery across 100+ sessions reaching 1,000+ students.",
+      "Created a repeatable outreach-to-delivery pathway for child online safety programming, from school identification through safeguarding-aware delivery and reporting.",
     tools: ["School pipeline", "Outreach templates", "Microsoft Forms", "Consent and assent workflow", "Evaluation tracking"],
     relevantFor:
       "Education, child safety, social impact communications, stakeholder outreach, programme coordination, public engagement.",
@@ -135,27 +136,28 @@ export const caseStudies: CaseStudy[] = [
     category: "Product & Safety Operations",
     role: "Founder and Product Builder",
     audience: "NCII survivors, digital rights and trust & safety communities",
-    outputs: "Open-source platform: incident documentation, evidence organisation, legal takedown notices",
+    outputs: "Open-source platform: URL-only intake, case documentation, takedown notices, FIR PDFs and escalation workflows",
     proof: "Selected for Cloudflare for Startups and awarded infrastructure credits",
     context:
-      "NCII survivors in India often face a confusing and exhausting process when documenting incidents, organising evidence, and preparing platform or legal takedown requests. Meri Asmita is a trauma-informed, open-source platform that helps survivors document incidents, organise evidence, generate structured legal takedown notices, and prepare clearer platform removal requests.",
+      "NCII survivors in India often face a confusing and exhausting process when documenting incidents and preparing platform or legal takedown requests. Meri Asmita is a trauma-informed, open-source platform that helps survivors document a case, generate legally grounded takedown notices and escalate to the right platform grievance officer without ever fetching, storing or re-uploading intimate media.",
     operationalChallenge:
       "Turn a sensitive, fragmented reporting journey into a clear workflow without creating new privacy risks or storing intimate media.",
     workflow: [
-      "URL-only incident intake",
-      "Structured evidence organisation",
-      "Legal notice generation",
-      "Platform removal request preparation",
-      "Privacy-preserving deployment and iteration",
+      "URL-only incident intake that does not handle intimate media",
+      "Structured case and evidence organisation",
+      "Legal notice and FIR PDF generation",
+      "Admin review and platform-grievance-officer escalation",
+      "Bilingual, privacy-preserving deployment and iteration",
     ],
     whatIDid: [
-      "Identified a real user problem and built a practical digital tool around it.",
-      "Applied understanding of gender-based digital harm, platform governance, survivor-centred communication, evidence documentation, and privacy-sensitive design.",
-      "Combined communications, product thinking, and public-interest technology in one project.",
+      "Built a case workflow and audit trail around a database of platform grievance officers, rather than asking survivors to navigate fragmented reporting paths alone.",
+      "Applied knowledge of gender-based digital harm, platform governance, survivor-centred communication, evidence documentation and privacy-sensitive design.",
+      "Designed English and Hindi journeys informed by the DPDP Act and POCSO safety protocols.",
     ],
     proofPoints: [
       "Live, open-source platform at meriasmita.org.",
       "Survivor-centred, privacy-sensitive design for NCII documentation and takedown preparation.",
+      "URL-only model never fetches, stores or re-uploads intimate media.",
       "Selected for Cloudflare for Startups with infrastructure credits supporting secure, scalable development and deployment.",
     ],
     outcome:
@@ -188,12 +190,14 @@ export const caseStudies: CaseStudy[] = [
     ],
     whatIDid: [
       "Owned the product end to end, from feature definition and user flows through development, testing, deployment, and release.",
-      "Built real-time chat, voice notes, video calls, shared memories, goals, anniversary reminders, and a home-screen widget.",
-      "Applied product and community-safety thinking to private social features and sensitive shared content.",
+      "Built real-time chat with photos, voice notes and an offline queue, plus video calls, shared memories, goals, streaks and a home-screen widget.",
+      "Added PIN and biometric lock, and applied product and community-safety thinking to private social features and sensitive shared content.",
+      "Monetised through Play Billing and RevenueCat subscriptions; current production version is v1.2.37.",
     ],
     proofPoints: [
       "Live consumer product available on Google Play.",
       "End-to-end ownership across product, design, engineering, testing, and release.",
+      "Maintained in production at v1.2.37.",
     ],
     outcome:
       "Successfully moved a consumer app from idea to a public production release and established the operating discipline needed to maintain and improve it.",
@@ -203,6 +207,43 @@ export const caseStudies: CaseStudy[] = [
     tags: ["React Native", "Consumer Product", "Google Play"],
     image: "/gallery/letslove-cover.jpg",
     link: "https://letslove.jamsaq.in",
+  },
+  {
+    slug: "stop-ncii",
+    title: "StopNCII Survivor Support",
+    category: "Trust & Safety & Survivor-Support Operations",
+    role: "Survivor-Support and Escalation Operations",
+    audience: "People seeking removal of non-consensual intimate images in India",
+    outputs: "Trauma-informed guidance, platform escalations, cybercrime.gov.in and StopNCII pathways",
+    proof: "Survivor-facing support through CSR's NGO partnership",
+    context:
+      "Through CSR's NGO partnership with StopNCII.org, survivors seeking removal of non-consensual intimate images need clear, careful support across platform and public-reporting pathways.",
+    operationalChallenge:
+      "Provide actionable, trauma-informed guidance in a high-stakes context without overstating likely outcomes or asking people to share more sensitive material than is necessary.",
+    workflow: [
+      "Understand the survivor's reporting need",
+      "Explain the relevant StopNCII and cybercrime.gov.in pathways",
+      "Prepare clear, trauma-informed redressal guidance",
+      "Escalate relevant cases to platforms",
+      "Document the next step without exposing intimate media",
+    ],
+    whatIDid: [
+      "Handled survivor-facing StopNCII.org cases under CSR's NGO partnership.",
+      "Worked directly with people seeking removal of non-consensual intimate images and escalated relevant cases to platforms.",
+      "Wrote trauma-informed redressal guides that explain the cybercrime.gov.in and StopNCII pathways in plain language.",
+    ],
+    proofPoints: [
+      "Survivor-facing support and platform-escalation experience.",
+      "Trauma-informed redressal guidance for Indian reporting pathways.",
+      "No case volumes, resolution rates or survivor details are published.",
+    ],
+    outcome:
+      "Made complex reporting routes more understandable and usable for people navigating a sensitive form of online harm.",
+    tools: ["StopNCII.org", "cybercrime.gov.in", "Trauma-informed communication", "Platform escalation pathways"],
+    relevantFor:
+      "Trust and safety operations, survivor support, digital rights, online-harms response, platform accountability and user operations.",
+    tags: ["NCII", "Survivor Support", "Escalations"],
+    image: "/gallery/awareness-post.png",
   },
   {
     slug: "csr-communications",
@@ -228,11 +269,11 @@ export const caseStudies: CaseStudy[] = [
       "Produced media monitoring updates, weekly coverage summaries, and channel-performance reports.",
       "Managed newsletter communication through Mailchimp and monitored engagement across email, social media, and website channels.",
       "Coordinated with media, technology partners, civil society stakeholders, schools, and internal teams to promote advocacy messages, research outputs, programme updates, and events.",
-      "Supported survivor-facing StopNCII work by translating sensitive needs into clearer, trauma-informed information and support pathways.",
     ],
     proofPoints: [
-      "Weekly media monitoring summaries and channel-performance reports.",
-      "Multi-channel communication across email, social media, and web.",
+      "Grew CSR LinkedIn from 7,000 to 17,500, a 150% increase.",
+      "Produced Annual Reports 2024 and 2025 through publication, including graphic design and layout.",
+      "Quarterly Mailchimp newsletters, WordPress publishing and weekly media-monitoring summaries.",
     ],
     outcome:
       "Created recurring information flows that helped internal teams and external audiences understand programme activity, media coverage, and follow-up priorities.",
@@ -261,6 +302,7 @@ export const caseStudies: CaseStudy[] = [
       "Synthesize and relay user feedback",
     ],
     whatIDid: [
+      "Moderate the Samsung Members community for guideline compliance and user safety.",
       "Managed 20+ digital campaigns for product launches and community engagement.",
       "Represented community interests at 10+ product launch events.",
       "Shared user feedback with platform and product teams.",

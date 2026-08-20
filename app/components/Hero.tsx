@@ -127,7 +127,7 @@ export default function Hero() {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.25 }}
           style={{ fontSize: 16, lineHeight: 1.75, color: "var(--muted)", maxWidth: 520, margin: "0 auto 36px" }}>
-          Operations and Trust &amp; Safety professional coordinating 500+ stakeholder convenings, 100+ school and NGO sessions reaching 1,000+ students, multi-stakeholder coalitions, community programmes, and live safety products.
+          Operations and Trust &amp; Safety professional coordinating a planned 600+ stakeholder national convening, 100+ digital-safety sessions reaching 2,000+ students, multi-stakeholder coalitions, survivor-support workflows, and live safety products.
         </motion.p>
 
         {/* CTA */}

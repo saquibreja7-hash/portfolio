@@ -7,25 +7,25 @@ const experience = [
     period: "2025 - Now",
     org: "Centre for Social Research",
     role: "Project Coordinator, Trust & Safety",
-    desc: "Coordinate national trust and safety operations across TASI and ACTS, including stakeholder workflows, action tracking, programme logistics, partner follow-up, briefing materials, and multi-stakeholder delivery.",
+    desc: "Coordinate TASI 2026, run action tracking for the 16-member ACTS coalition, support survivor-facing StopNCII escalations, and build the official TASI platform from requirements through production support.",
   },
   {
     period: "2024 - 2025",
     org: "Centre for Social Research",
     role: "Communication Associate",
-    desc: "Led school and partner outreach, session planning, consent and evaluation workflows, reporting, and campaign operations for child online safety and programme delivery.",
+    desc: "Delivered TASI 2025 communications, grew CSR LinkedIn from 7,000 to 17,500, produced annual reports and newsletters, and maintained WordPress publishing and media-monitoring rhythms.",
   },
   {
     period: "2023",
     org: "Centre for Social Research",
     role: "Research Intern",
-    desc: "Supported field research across 33 villages in Alwar, Rajasthan, working on gender, water, climate change, survey data entry, and respondent analysis.",
+    desc: "Conducted field research across 33 villages in Alwar, Rajasthan, including data collection, cleaning and analysis for 350+ respondents.",
   },
   {
     period: "2022 - Now",
     org: "Samsung India",
     role: "Community Brand Ambassador",
-    desc: "Managed 20+ community campaigns, represented users at 10+ product launches, and channelled recurring feedback to platform and product teams.",
+    desc: "Moderate the Samsung Members community for guideline compliance and user safety, run 20+ campaigns, and relay feedback from 10+ product launches to platform and product teams.",
   },
 ];
 

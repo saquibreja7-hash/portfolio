@@ -10,6 +10,7 @@ const roleTypes = [
       { text: "TASI 2026", href: "/work/tasi-2026" },
       { text: "ACTS Secretariat", href: "/work/acts-secretariat" },
       { text: "GroSafe India", href: "/work/grosafe-india" },
+      { text: "StopNCII Support", href: "/work/stop-ncii" },
       { text: "Operations Resume", href: "/Saquib_Jamil_Operations_Resume.pdf" },
     ],
   },

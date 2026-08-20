@@ -1,0 +1,199 @@
+
+> portfolio@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.5:3000
+- Environments: .env.local
+✓ Ready in 3.1s
+
+ GET / 200 in 2.4s (next.js: 1683ms, application-code: 743ms)
+ GET / 200 in 185ms (next.js: 13ms, application-code: 172ms)
+ GET / 200 in 233ms (next.js: 9ms, application-code: 224ms)
+[browser] Image with src "/photo.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /work/tasi-2026 200 in 4.6s (next.js: 4.1s, generate-params: 1929ms, application-code: 490ms)
+[browser] Image with src "/gallery/tasi-cover.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+✓ Compiled in 47ms
+✓ Compiled in 122ms
+✓ Compiled in 77ms
+✓ Compiled in 37ms
+ GET / 200 in 421ms (next.js: 125ms, application-code: 296ms)
+[browser] Image with src "/photo.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /work/lets-love 200 in 913ms (next.js: 208ms, generate-params: 39ms, application-code: 705ms)
+[browser] Image with src "/gallery/letslove-cover.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /work/lets-love 200 in 631ms (next.js: 432ms, generate-params: 427ms, application-code: 199ms)
+[browser] Image with src "/gallery/letslove-cover.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET / 200 in 303ms (next.js: 16ms, application-code: 287ms)
+ GET /manifest.webmanifest 200 in 198ms (next.js: 160ms, application-code: 38ms)
+ GET /manifest.webmanifest 200 in 23ms (next.js: 6ms, application-code: 17ms)
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ScrollAndMaybeFocusHandler cacheNode={{rsc:{...}, ...}}>
+      <InnerScrollAndFocusHandlerOld focusAndScrollRef={{scrollRef:null, ...}} cacheNode={{rsc:{...}, ...}}>
+        <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+          <LoadingBoundary name="/" loading={null}>
+            <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+              <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} ...>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+                      <SegmentViewNode type="page" pagePath="page.tsx">
+                        <SegmentTrieNode>
+                        <Home>
+                          <div style={{position:"..."}}>
+                            <Nav>
+                              <header style={{position:"...", ...}}>
+                                <div
+                                  style={{
++                                   maxWidth: 1000
++                                   margin: "0 auto"
++                                   padding: "0 40px"
++                                   display: "flex"
+-                                   display: "flex"
++                                   alignItems: "center"
++                                   justifyContent: "space-between"
++                                   height: 64
+-                                   height: "64px"
+-                                   max-width: "1180px"
+-                                   margin-top: "0px"
+-                                   margin-right: "auto"
+-                                   margin-bottom: "0px"
+-                                   margin-left: "auto"
+-                                   padding-top: "0px"
+-                                   padding-right: "40px"
+-                                   padding-bottom: "0px"
+-                                   padding-left: "40px"
+-                                   align-items: "center"
+-                                   justify-content: "space-between"
+                                  }}
+                                >
+                                  <a>
+                                  <nav style={{display:"flex", ...}} className="desktop-nav">
+                                    <a>
+                                    <a>
+                                    <a
+                                      href="#work"
+                                      style={{fontSize:13,fontWeight:500,color:"var(--muted)",textDecoration:"none",transition:"color 0.2s"}}
+                                      onMouseEnter={function onMouseEnter}
+                                      onMouseLeave={function onMouseLeave}
+                                    >
++                                     Work
+-                                     Case Studies
+                                    ...
+                                  ...
+                                ...
+                            ...
+                      ...
+                    ...
+        ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at a (<anonymous>)
+    at <unknown> (app/components/Nav.tsx:57:21)
+    at Array.map (<anonymous>)
+    at Nav (app/components/Nav.tsx:57:21)
+    at Home (app\page.tsx:17:7)
+  55 |
+  56 |         {/* Center — nav links */}
+> 57 |         <nav style={{ display: "flex", gap: 28, alignItems: "center" }} className="desktop...
+     |                     ^
+  58 |           {links.map((l) => (
+  59 |             <a key={l.href} href={l.href}
+  60 |               style={{
+[browser] Image with src "/photo.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /service-worker.js 404 in 216ms (next.js: 78ms, application-code: 137ms)
+ GET / 200 in 205ms (next.js: 13ms, application-code: 192ms)
+ GET /manifest.webmanifest 200 in 18ms (next.js: 8ms, application-code: 10ms)
+[browser] Image with src "/photo.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /service-worker.js 404 in 120ms (next.js: 16ms, application-code: 104ms)
+ GET /work/tasi-2026 200 in 76ms (next.js: 25ms, generate-params: 17ms, application-code: 51ms)
+ GET /manifest.webmanifest 200 in 31ms (next.js: 10ms, application-code: 21ms)
+ GET /manifest.webmanifest 200 in 18ms (next.js: 8ms, application-code: 9ms)
+ GET /work/lets-love 200 in 50ms (next.js: 15ms, generate-params: 10ms, application-code: 34ms)
+ GET /manifest.webmanifest 200 in 17ms (next.js: 6ms, application-code: 12ms)
+ GET / 200 in 22ms (next.js: 4ms, application-code: 19ms)
+ GET /manifest.webmanifest 200 in 9ms (next.js: 3ms, application-code: 6ms)
+✓ Compiled in 44ms
+ GET / 200 in 195ms (next.js: 136ms, application-code: 59ms)
+ GET /manifest.webmanifest 200 in 39ms (next.js: 30ms, application-code: 9ms)
+✓ Compiled in 38ms
+ GET / 200 in 161ms (next.js: 113ms, application-code: 47ms)
+ GET /manifest.webmanifest 200 in 31ms (next.js: 22ms, application-code: 9ms)
+ GET /service-worker.js 404 in 78ms (next.js: 10ms, application-code: 67ms)
+ GET /service-worker.js 404 in 51ms (next.js: 9ms, application-code: 42ms)
+ GET / 200 in 177ms (next.js: 6ms, application-code: 171ms)
+ GET /manifest.webmanifest 200 in 12ms (next.js: 4ms, application-code: 8ms)
+✓ Compiled in 31ms
+ GET / 200 in 134ms (next.js: 96ms, application-code: 39ms)
+ GET /manifest.webmanifest 200 in 37ms (next.js: 28ms, application-code: 9ms)
+ GET /service-worker.js 404 in 108ms (next.js: 19ms, application-code: 90ms)
+ GET /service-worker.js 404 in 58ms (next.js: 16ms, application-code: 42ms)
+ GET /service-worker.js 404 in 89ms (next.js: 18ms, application-code: 71ms)
+✓ Compiled in 51ms
+ GET / 200 in 341ms (next.js: 227ms, application-code: 114ms)
+ GET /manifest.webmanifest 200 in 39ms (next.js: 28ms, application-code: 12ms)
+ GET /service-worker.js 404 in 137ms (next.js: 14ms, application-code: 123ms)
+ GET / 200 in 228ms (next.js: 9ms, application-code: 219ms)
+[browser] Image with src "/gallery/tasi-cover.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+✓ Compiled in 35ms
+ GET / 200 in 390ms (next.js: 144ms, application-code: 245ms)
+ GET / 200 in 388ms (next.js: 282ms, application-code: 106ms)
+ GET /manifest.webmanifest 200 in 43ms (next.js: 32ms, application-code: 11ms)
+ GET / 200 in 317ms (next.js: 7ms, application-code: 310ms)
+[browser] Image with src "/gallery/letslove-cover.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+✓ Compiled in 42ms
+ GET / 200 in 295ms (next.js: 170ms, application-code: 124ms)
+ GET / 200 in 293ms (next.js: 254ms, application-code: 39ms)
+ GET /manifest.webmanifest 200 in 43ms (next.js: 32ms, application-code: 10ms)
+ GET / 200 in 283ms (next.js: 6ms, application-code: 277ms)
+ GET /manifest.webmanifest 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /service-worker.js 404 in 70ms (next.js: 17ms, application-code: 53ms)
+ GET /service-worker.js 404 in 85ms (next.js: 19ms, application-code: 66ms)
+ GET /gallery/impact-reports 200 in 564ms (next.js: 531ms, generate-params: 476ms, application-code: 33ms)
+ GET /manifest.webmanifest 200 in 11ms (next.js: 5ms, application-code: 6ms)
+ GET /api/gallery?prefix=06_Impact%20%2B%20Reports%2Fthumbnails%2F 200 in 1160ms (next.js: 59ms, application-code: 1101ms)
+ GET /api/gallery?prefix=06_Impact%20%2B%20Reports%2F 200 in 1261ms (next.js: 83ms, application-code: 1178ms)
+ GET / 200 in 25ms (next.js: 5ms, application-code: 20ms)
+ GET /manifest.webmanifest 200 in 11ms (next.js: 4ms, application-code: 7ms)
+ GET /gallery/design-samples 200 in 40ms (next.js: 14ms, generate-params: 10ms, application-code: 26ms)
+ GET /api/gallery?prefix=05_Design%20Samples%2FAnnual%20Report%20Cover%20Page%2F&limit=15 200 in 323ms (next.js: 6ms, application-code: 317ms)
+ GET /api/gallery?prefix=05_Design%20Samples%2FSpeakers%20Panel%2F&limit=15 200 in 327ms (next.js: 18ms, application-code: 310ms)
+ GET /api/gallery?prefix=05_Design%20Samples%2FPosters%2F&limit=15 200 in 343ms (next.js: 34ms, application-code: 310ms)
+ GET /api/gallery?prefix=05_Design%20Samples%2FPPTs%2F&limit=15 200 in 336ms (next.js: 36ms, application-code: 301ms)
+ GET /api/gallery?prefix=05_Design%20Samples%2FBrochures%2F&limit=15 200 in 354ms (next.js: 30ms, application-code: 323ms)
+ GET /manifest.webmanifest 200 in 11ms (next.js: 4ms, application-code: 7ms)
+ GET /api/gallery?prefix=05_Design%20Samples%2FMenu%20Designs%2F&limit=15 200 in 384ms (next.js: 27ms, application-code: 357ms)
+ GET /api/gallery?prefix=05_Design%20Samples%2FWomen%27s%20Day%20Post%2F&limit=15 200 in 208ms (next.js: 4ms, application-code: 204ms)
+ GET / 200 in 30ms (next.js: 5ms, application-code: 25ms)
+ GET /manifest.webmanifest 200 in 16ms (next.js: 4ms, application-code: 12ms)
+✓ Compiled in 51ms
+ GET / 200 in 384ms (next.js: 111ms, application-code: 273ms)
+ GET / 200 in 384ms (next.js: 204ms, application-code: 180ms)
+ GET / 200 in 155ms (next.js: 10ms, application-code: 146ms)
+ GET / 200 in 124ms (next.js: 8ms, application-code: 117ms)
+ GET / 200 in 94ms (next.js: 7ms, application-code: 87ms)
+ GET / 200 in 64ms (next.js: 11ms, application-code: 54ms)
+ GET /manifest.webmanifest 200 in 67ms (next.js: 56ms, application-code: 11ms)
+ GET /service-worker.js 404 in 182ms (next.js: 42ms, application-code: 140ms)
+ GET /service-worker.js 404 in 111ms (next.js: 19ms, application-code: 92ms)
