@@ -137,19 +137,19 @@ export const record = [
 ];
 
 export const practiceAreas = [
-  { emoji: "🗂️", title: "Programme Delivery", text: "Scopes, logistics, run-of-show and closure." },
-  { emoji: "🤝", title: "Stakeholder Operations", text: "Briefings, meeting cadence and follow-through." },
-  { emoji: "🛡️", title: "Trust & Safety", text: "Safeguarding, moderation and escalation." },
-  { emoji: "🛠️", title: "Product & Process", text: "Workflows, tools and live products." },
+  { title: "Programme delivery", text: "Scopes, logistics and closure." },
+  { title: "Stakeholder operations", text: "Briefings, cadence and follow-through." },
+  { title: "Trust and safety operations", text: "Safeguarding, moderation and escalation." },
+  { title: "Product and process building", text: "Workflows, tools and live products." },
 ];
 
 export const orgs = [
-  { mark: "CSR", name: "Centre for Social Research", note: "Project Coordinator" },
-  { mark: "Samsung", name: "Samsung India", note: "Community Brand Ambassador" },
-  { mark: "TASI", name: "Trust & Safety India Festival", note: "Programme operations" },
-  { mark: "ACTS", name: "Alliance for Cyber Trust & Safety", note: "Secretariat operations" },
-  { mark: "StopNCII", name: "StopNCII.org", note: "Survivor support via CSR" },
-  { mark: "Cloudflare", name: "Cloudflare for Startups", note: "Meri Asmita selected" },
+  "Centre for Social Research",
+  "Samsung India",
+  "Trust and Safety India Festival",
+  "Alliance for Cyber Trust and Safety",
+  "StopNCII.org",
+  "Cloudflare for Startups",
 ];
 
 export const skills = [

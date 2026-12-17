@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Anek_Latin, Fraunces } from "next/font/google";
+import { Anek_Latin, Besley } from "next/font/google";
 import "./globals.css";
 import CommandMenu from "./components/CommandMenu";
 import { commandItems, siteUrl } from "./site-data";
 
-/* Fraunces: a warm serif for headings. Anek Latin (Ek Type, India) for text. */
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
+/* Besley: a Clarendon-style slab for headings. Anek Latin (Ek Type, India) for text. */
+const display = Besley({ subsets: ["latin"], variable: "--font-display" });
 const text = Anek_Latin({ subsets: ["latin"], variable: "--font-text" });
 
 /* Applies a stored light/dark override before first paint. See SiteHeader. */
