@@ -33,7 +33,7 @@ export default function ContactQr() {
         <path d={d} fill="#000" />
       </svg>
       <figcaption>
-        Scan to save my contact card. I built the QR check-in for TASI 2026, so this one checks you into my address book.
+        Scan to save my contact card.
       </figcaption>
     </figure>
   );

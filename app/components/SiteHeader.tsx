@@ -45,6 +45,7 @@ export default function SiteHeader() {
             <span className="to-dark">Dark<span className="sr-only"> theme</span></span>
             <span className="to-light">Light<span className="sr-only"> theme</span></span>
           </button>
+          <a href="mailto:iamsaquib.work@gmail.com" className="site-cta">Say hi</a>
         </nav>
       </div>
     </header>
