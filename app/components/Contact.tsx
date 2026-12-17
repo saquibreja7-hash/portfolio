@@ -1,106 +1,111 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import LinkedInIcon from "./LinkedInIcon";
+import { Download, Mail, Phone } from "lucide-react";
 
 const email = "iamsaquib.work@gmail.com";
 const phone = "+91 7011925439";
 
 export default function Contact() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
-    <section id="contact" ref={ref}>
-      {/* Get in Touch — white background */}
-      <div style={{ background: "var(--surface)", padding: "110px 60px" }}>
-        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
-          <motion.div initial={{ opacity: 0, y: 28 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7 }}
-            style={{ textAlign: "center", maxWidth: 600, margin: "0 auto" }}>
-            <p style={{ display: "inline-flex", alignItems: "center", minHeight: 34, border: "1px solid var(--hairline)", borderRadius: 999, padding: "0 18px", color: "var(--dark)", fontSize: 13, fontWeight: 700, background: "var(--card)", marginBottom: 20 }}>Get In Touch</p>
-            <h2 style={{ fontSize: "clamp(36px, 5vw, 58px)", fontWeight: 900, letterSpacing: "-0.055em", lineHeight: 1.05, color: "var(--dark)", marginBottom: 20 }}>
-              Looking for an operator who can bring structure to complex work?
-            </h2>
-            <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--muted)", marginBottom: 36 }}>
-              I&apos;m interested in operations, programme, trust and safety, community, partnerships, and product-operations roles in technology and mission-driven organisations.
-            </p>
-            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href={`mailto:${email}`}
-                style={{ background: "var(--teal)", color: "white", fontSize: 14, fontWeight: 700, padding: "14px 32px", borderRadius: 90, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, transition: "opacity 0.2s" }}
-                onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
-                onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                Email Me
-              </a>
-              <a href="https://linkedin.com/in/saquibjamil" target="_blank" rel="noopener noreferrer"
-                style={{ background: "transparent", color: "var(--dark)", fontSize: 14, fontWeight: 600, padding: "14px 32px", borderRadius: 90, textDecoration: "none", border: "1px solid var(--hairline)", transition: "all 0.2s" }}
-                onMouseEnter={e => { e.currentTarget.style.background = "var(--bg)"; e.currentTarget.style.borderColor = "var(--dark)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "var(--hairline)"; }}>
-                LinkedIn
-              </a>
-              <a href="/Saquib_Jamil_Operations_Resume.pdf" download
-                style={{ background: "transparent", color: "var(--dark)", fontSize: 14, fontWeight: 600, padding: "14px 32px", borderRadius: 90, textDecoration: "none", border: "1px solid var(--hairline)" }}>
-                Download Resume
-              </a>
-            </div>
-          </motion.div>
-        </div>
+    <section id="contact">
+      {/* Yellow call-to-action band */}
+      <div className="cta-band">
+        <motion.div
+          className="cta-inner"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55 }}
+        >
+          <h2 className="font-display">Got a role or project in mind?</h2>
+          <p>
+            Operations, programmes, trust and safety, community or product operations: if it needs
+            structure and follow-through, let&apos;s talk.
+          </p>
+          <div className="cta-actions">
+            <a href={`mailto:${email}`} className="btn-ghost cta-primary">Get in touch 👋</a>
+            <a href="/Saquib_Jamil_Operations_Resume.pdf" download className="btn-ghost">
+              Download resume
+            </a>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Footer — dark background */}
-      <div style={{ background: "#111412", padding: "60px 40px 0" }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.2 }}
-            style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 40, paddingBottom: 48 }}>
-            {/* Brand */}
-            <div>
-              <span style={{ fontSize: 20, fontWeight: 800, color: "var(--teal)", letterSpacing: "-0.02em" }}>Saquib.</span>
-              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", marginTop: 8, maxWidth: 260, lineHeight: 1.6 }}>
-                Operations & Trust and Safety professional based in New Delhi.
-              </p>
-            </div>
+      {/* Charcoal footer */}
+      <footer className="foot">
+        <div className="foot-inner">
+          <span className="foot-kicker">Currently open to</span>
+          <p className="font-display foot-title">operations &amp; trust and safety roles ✍️</p>
+          <p className="foot-text">
+            Based in New Delhi. Reach me at <a href={`mailto:${email}`}>{email}</a> or{" "}
+            <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>.
+          </p>
 
-            {/* Nav + Contact columns */}
-            <div style={{ display: "flex", gap: 56 }}>
-              <div>
-                <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.75)", marginBottom: 16 }}>Navigate</p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  {["About", "Experience", "Work", "Gallery"].map(item => (
-                    <a key={item} href={`#${item.toLowerCase()}`}
-                      style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", textDecoration: "none", transition: "color 0.2s" }}
-                      onMouseEnter={e => (e.currentTarget.style.color = "white")}
-                      onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.75)")}>
-                      {item}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.75)", marginBottom: 16 }}>Contact</p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  <a href={`mailto:${email}`} style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", textDecoration: "none" }}>{email}</a>
-                  <a href={`tel:${phone.replace(/\s/g, "")}`} style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", textDecoration: "none" }}>{phone}</a>
-                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>New Delhi, India</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+          <div className="foot-icons">
+            <a href="https://linkedin.com/in/saquibjamil" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <LinkedInIcon size={18} />
+            </a>
+            <a href={`mailto:${email}`} aria-label="Email">
+              <Mail size={18} />
+            </a>
+            <a href={`tel:${phone.replace(/\s/g, "")}`} aria-label="Phone">
+              <Phone size={18} />
+            </a>
+            <a href="/Saquib_Jamil_Operations_Resume.pdf" download aria-label="Download resume">
+              <Download size={18} />
+            </a>
+          </div>
 
-          {/* Copyright bar */}
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", padding: "20px 0", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)" }}>© 2026 Saquib Jamil</span>
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)" }}>JAMSAQ STUDIO</span>
+          <Link href="/work/meri-asmita" className="foot-feature">
+            <span aria-hidden="true">🛡️</span>
+            Explore Meri Asmita, my open-source NCII reporting platform
+          </Link>
+
+          <div className="foot-bar">
+            <span>© 2026 Saquib Jamil</span>
+            <span>JAMSAQ STUDIO</span>
           </div>
         </div>
-      </div>
+      </footer>
 
       <style>{`
-        @media (max-width: 700px) {
-          #contact > div:last-child > div > div:first-child { flex-direction: column !important; align-items: center !important; text-align: center !important; }
+        .cta-band { background: var(--sun); color: var(--on-color); padding: 88px 20px; }
+        .cta-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+        .cta-inner h2 { font-size: clamp(30px, 4.4vw, 42px); font-weight: 700; line-height: 1.12; margin-bottom: 16px; }
+        .cta-inner p { font-size: 17px; line-height: 1.6; opacity: 0.88; }
+        .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+        .cta-primary { background: var(--on-color); color: #fff; border-color: var(--on-color); }
+        .cta-primary:hover { background: #000; }
+
+        .foot { background: var(--ink); color: rgba(255,255,255,0.85); padding: 72px 20px 0; }
+        .foot-inner { max-width: 1152px; margin: 0 auto; text-align: center; }
+        .foot-kicker { font-size: 15px; color: rgba(255,255,255,0.7); }
+        .foot-title { font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; color: #fff; margin: 8px 0 14px; }
+        .foot-text { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.78); }
+        .foot-text a { color: #fff; text-decoration: underline; text-decoration-color: var(--sun); text-underline-offset: 3px; }
+        .foot-icons { display: flex; justify-content: center; gap: 14px; margin: 32px 0; }
+        .foot-icons a {
+          width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,0.08);
+          display: flex; align-items: center; justify-content: center; color: #fff;
+          transition: background 0.2s, color 0.2s, transform 0.2s;
         }
-        @media (max-width: 640px) {
-          #contact > div:first-child { padding: 72px 20px !important; }
-          #contact > div:last-child { padding: 48px 20px 0 !important; }
+        .foot-icons a:hover { background: var(--sun); color: var(--on-color); transform: translateY(-3px); }
+        .foot-feature {
+          display: flex; flex-direction: column; align-items: center; gap: 10px;
+          max-width: 460px; margin: 0 auto; padding: 22px 24px; border-radius: 16px;
+          background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85);
+          text-decoration: none; font-size: 15px; transition: background 0.2s;
         }
+        .foot-feature span { font-size: 26px; }
+        .foot-feature:hover { background: rgba(255,255,255,0.1); }
+        .foot-bar {
+          display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+          margin-top: 48px; padding: 24px 0 32px; border-top: 1px solid rgba(255,255,255,0.1);
+          font-size: 13px; color: rgba(255,255,255,0.7);
+        }
+        @media (max-width: 520px) { .foot-bar { justify-content: center; } }
       `}</style>
     </section>
   );

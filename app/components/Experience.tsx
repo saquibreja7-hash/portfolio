@@ -92,10 +92,11 @@ export default function Experience() {
         }
         .section-head h2 {
           max-width: 650px;
-          font-size: clamp(26px, 3.5vw, 36px);
-          line-height: 1.2;
-          letter-spacing: -0.03em;
-          font-weight: 800;
+          font-family: var(--font-display), Georgia, serif;
+          font-size: clamp(28px, 3.8vw, 40px);
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+          font-weight: 700;
           color: var(--dark);
         }
         .section-head p {
@@ -123,10 +124,11 @@ export default function Experience() {
           background: var(--bg);
         }
         .experience-row h3 {
-          font-size: clamp(21px, 2.4vw, 29px);
+          font-family: var(--font-display), Georgia, serif;
+          font-size: clamp(21px, 2.4vw, 28px);
           line-height: 1.2;
-          letter-spacing: -0.035em;
-          font-weight: 800;
+          letter-spacing: -0.01em;
+          font-weight: 700;
           color: var(--dark);
           margin-bottom: 8px;
         }

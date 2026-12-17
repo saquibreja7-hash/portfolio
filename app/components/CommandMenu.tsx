@@ -25,8 +25,14 @@ export default function CommandMenu({ items }: { items: CommandItem[] }) {
       if (event.key === "Escape") setOpen(false);
     };
 
+    const onOpenRequest = () => setOpen(true);
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("open-command-menu", onOpenRequest);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("open-command-menu", onOpenRequest);
+    };
   }, []);
 
   const filtered = useMemo(() => {

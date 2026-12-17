@@ -19,10 +19,10 @@ export default function Writing() {
           style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20, marginBottom: 44 }}
         >
           <div>
-            <p style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.22em", textTransform: "uppercase", color: "#2a005f", marginBottom: 14 }}>
+            <p style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--amber)", marginBottom: 14 }}>
               News & Updates
             </p>
-            <h2 style={{ fontSize: "clamp(34px, 4.4vw, 52px)", fontWeight: 900, letterSpacing: "-0.045em", color: "var(--dark)", lineHeight: 1.05 }}>
+            <h2 className="font-display" style={{ fontSize: "clamp(32px, 4.2vw, 48px)", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--dark)", lineHeight: 1.08 }}>
               The latest from Saquib
             </h2>
           </div>
@@ -142,8 +142,8 @@ export default function Writing() {
           margin-bottom: 16px;
         }
         .writing-chip {
-          color: #2a005f;
-          background: #efe7f7;
+          color: var(--on-color);
+          background: var(--sun-tint);
           border-radius: 8px;
           padding: 5px 12px;
           font-size: 11px;
@@ -183,7 +183,7 @@ export default function Writing() {
         .writing-read-more {
           margin-top: auto;
           width: fit-content;
-          color: #2a005f;
+          color: var(--teal);
           font-size: 13px;
           font-weight: 800;
           text-decoration: none;

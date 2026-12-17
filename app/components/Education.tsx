@@ -31,7 +31,7 @@ export default function Education() {
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 6 3 6 3s3 0 6-3v-5" />
               </svg>
             </div>
-            <h3 style={{ fontSize: 20, fontWeight: 800, color: "var(--dark)", marginBottom: 24, letterSpacing: "-0.02em" }}>Education</h3>
+            <h3 className="font-display" style={{ fontSize: 22, fontWeight: 700, color: "var(--dark)", marginBottom: 24 }}>Education</h3>
             {education.map((e, i) => (
               <div key={i} style={{ marginBottom: i < education.length - 1 ? 20 : 0, paddingBottom: i < education.length - 1 ? 20 : 0, borderBottom: i < education.length - 1 ? "1px solid var(--hairline)" : "none" }}>
                 <p style={{ fontSize: 15, fontWeight: 700, color: "var(--dark)", marginBottom: 4 }}>{e.degree}</p>
@@ -50,7 +50,7 @@ export default function Education() {
                 <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
               </svg>
             </div>
-            <h3 style={{ fontSize: 20, fontWeight: 800, color: "var(--dark)", marginBottom: 24, letterSpacing: "-0.02em" }}>Skills</h3>
+            <h3 className="font-display" style={{ fontSize: 22, fontWeight: 700, color: "var(--dark)", marginBottom: 24 }}>Skills</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {skills.map(s => (
                 <div key={s.label} style={{ display: "flex", gap: 14, alignItems: "baseline" }}>

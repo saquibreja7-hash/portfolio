@@ -13,45 +13,63 @@
 }
 
 :root {
-  --bg: #f7f2ea;
-  --bg-warm: #f0e9dd;
+  /* Cream / sunflower / sage / charcoal palette */
+  --bg: #fdfaf4;
+  --bg-warm: #f8f1e5;
   --card: #ffffff;
-  --surface: #ffffff;
-  --dark: #1a1a1a;
-  --muted: #555;
-  --light-text: #6b6b6b;
-  --hairline: #e5ddd0;
-  --teal: #0d6b58;
-  --teal-light: #e0f3ee;
-  --amber: #c98a1e;
-  --amber-light: #fcf0d8;
+  --surface: #fffdf9;
+  --dark: #2b2824;
+  --muted: #5a544c;
+  --light-text: #6f685f;
+  --hairline: #eee4d4;
+  --teal: #3f7350;
+  --teal-light: #e4efe6;
+  --amber: #a26f06;
+  --amber-light: #fdf3d6;
   --coral: #d94f2b;
   --coral-light: #fce8e2;
-  --shadow: rgba(0,0,0,0.12);
+  --shadow: rgba(60, 45, 20, 0.10);
+
+  --sun: #f5c518;
+  --sun-soft: #f8d955;
+  --sun-tint: #fdf0b8;
+  --sage: #4b7a57;
+  --sage-deep: #3a6346;
+  --ink: #2e2a26;
+  --on-color: #2b2824;
 }
 
 [data-theme="dark"] {
-  --bg: #111412;
-  --bg-warm: #171b18;
-  --card: #1b201d;
-  --surface: #151917;
-  --dark: #f4f0e8;
-  --muted: #bbb4a9;
-  --light-text: #8f887f;
-  --hairline: #30352f;
-  --teal: #32d6aa;
-  --teal-light: #12352c;
+  --bg: #171512;
+  --bg-warm: #1d1a16;
+  --card: #221f1b;
+  --surface: #1a1814;
+  --dark: #f4efe6;
+  --muted: #c2b9ab;
+  --light-text: #9a9184;
+  --hairline: #36312a;
+  --teal: #7cc08f;
+  --teal-light: #1f3326;
   --amber: #f0b64a;
   --amber-light: #352511;
   --coral: #ff7556;
   --coral-light: #351813;
-  --shadow: rgba(0,0,0,0.45);
+  --shadow: rgba(0, 0, 0, 0.45);
+
+  --sun: #f2c21a;
+  --sun-soft: #e9cc4f;
+  --sun-tint: #3a3216;
+  --sage: #467352;
+  --sage-deep: #355a3f;
+  --ink: #0f0e0c;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   font-family: var(--font-inter), sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
   color: var(--dark);
   background: var(--bg);
   overflow-x: hidden;
@@ -83,9 +101,75 @@ body { background: var(--bg); color: var(--dark); }
 }
 
 ::selection {
-  background: var(--teal);
-  color: white;
+  background: var(--sun);
+  color: var(--on-color);
 }
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+
+/* Shared "bento" tile surface */
+.tile {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px var(--shadow);
+}
+
+/* Shared section header used by the redesigned sections */
+.sec-kicker {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.sec-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+.sec-lede {
+  max-width: 580px;
+  margin: 14px auto 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Pill buttons */
+.btn-sun,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 24px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-sun {
+  background: var(--sun);
+  color: var(--on-color);
+  box-shadow: 0 6px 18px rgba(245, 197, 24, 0.35);
+}
+.btn-sun:hover { transform: translateY(-2px); }
+.btn-ghost {
+  background: #fff;
+  color: var(--on-color);
+  border: 1px solid rgba(43, 40, 36, 0.12);
+}
+.btn-ghost:hover { transform: translateY(-2px); background: #fffbea; }
 
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -109,3 +193,6 @@ body { background: var(--bg); color: var(--dark); }
     padding-bottom: 72px !important;
   }
 }
+
+/* The redesigned nav has its own search button, so hide the floating launcher there. */
+body:has(.site-nav) .command-trigger { display: none; }
