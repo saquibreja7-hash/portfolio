@@ -5,8 +5,8 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:300
 
 export const siteSections = [
   { label: "Work", href: "/#work", group: "Pages" },
-  { label: "Record", href: "/#record", group: "Pages" },
-  { label: "How I operate", href: "/#practice", group: "Pages" },
+  { label: "About", href: "/#about", group: "Pages" },
+  { label: "Experience", href: "/#record", group: "Pages" },
   { label: "Samples", href: "/#samples", group: "Pages" },
   { label: "Writing", href: "/blog", group: "Pages" },
   { label: "Contact", href: "/#contact", group: "Pages" },
@@ -89,11 +89,11 @@ export const counts = [
   },
 ];
 
-/* Each slug must exist in work/case-studies.ts. */
+/* Timeline chapters. Each slug must exist in work/case-studies.ts. */
 export const workGroups = [
-  { title: "Programmes and coalitions", slugs: ["tasi-2026", "acts-secretariat", "grosafe-india", "stop-ncii"] },
+  { title: "Trust & Safety", slugs: ["tasi-2026", "acts-secretariat", "grosafe-india", "stop-ncii"] },
   { title: "Products I built", slugs: ["meri-asmita", "lets-love"] },
-  { title: "Communications and community", slugs: ["csr-communications", "samsung-members"] },
+  { title: "Comms & Community", slugs: ["csr-communications", "samsung-members"] },
 ];
 
 /* Work and study in one list, newest start date first. */
@@ -137,10 +137,19 @@ export const record = [
 ];
 
 export const practiceAreas = [
-  { title: "Programme delivery", text: "Scopes, logistics and closure." },
-  { title: "Stakeholder operations", text: "Briefings, cadence and follow-through." },
-  { title: "Trust and safety operations", text: "Safeguarding, moderation and escalation." },
-  { title: "Product and process building", text: "Workflows, tools and live products." },
+  { emoji: "🗂️", title: "Programme Delivery", text: "Scopes, logistics, run-of-show and closure." },
+  { emoji: "🤝", title: "Stakeholder Operations", text: "Briefings, meeting cadence and follow-through." },
+  { emoji: "🛡️", title: "Trust & Safety", text: "Safeguarding, moderation and escalation." },
+  { emoji: "🛠️", title: "Product & Process", text: "Workflows, tools and live products." },
+];
+
+export const orgs = [
+  { mark: "CSR", name: "Centre for Social Research", note: "Project Coordinator" },
+  { mark: "Samsung", name: "Samsung India", note: "Community Brand Ambassador" },
+  { mark: "TASI", name: "Trust & Safety India Festival", note: "Programme operations" },
+  { mark: "ACTS", name: "Alliance for Cyber Trust & Safety", note: "Secretariat operations" },
+  { mark: "StopNCII", name: "StopNCII.org", note: "Survivor support via CSR" },
+  { mark: "Cloudflare", name: "Cloudflare for Startups", note: "Meri Asmita selected" },
 ];
 
 export const skills = [

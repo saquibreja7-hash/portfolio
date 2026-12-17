@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Portfolio of Saquib Jamil, an operations and trust and safety professional and product builder in New Delhi.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#1d43c4",
+    background_color: "#fdf8f3",
+    theme_color: "#f5c518",
     icons: [
       { src: "/favicon.ico", sizes: "any", type: "image/x-icon" },
     ],

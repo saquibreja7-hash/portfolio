@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#ffffff",
+          background: "#fdf8f3",
           fontFamily: "sans-serif",
         }}
       >
@@ -28,7 +28,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", fontSize: 26, color: "#55575d", marginTop: 36 }}>
           Project Coordinator, Centre for Social Research, New Delhi
         </div>
-        <div style={{ display: "flex", marginTop: 44, height: 5, width: 220, background: "#1d43c4" }} />
+        <div style={{ display: "flex", marginTop: 44, height: 5, width: 220, background: "#f5c518", borderRadius: 999 }} />
       </div>
     ),
     { ...size }

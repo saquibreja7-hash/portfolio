@@ -1,11 +1,14 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import { contact } from "../site-data";
 
 const links = [
+  { label: "Home", href: "/" },
   { label: "Work", href: "/#work" },
-  { label: "Record", href: "/#record" },
+  { label: "About", href: "/#about" },
   { label: "Writing", href: "/blog" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 const KEY = "color-scheme";
@@ -30,24 +33,47 @@ function toggleScheme() {
 }
 
 export default function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="site-header">
       <div className="wrap">
-        <Link href="/" className="site-name">Saquib Jamil</Link>
+        <Link href="/" className="site-name" aria-label="Saquib Jamil, home">
+          <span className="site-mark" aria-hidden="true">S</span>
+          Saquib
+        </Link>
+
         <nav className="site-links" aria-label="Primary">
           {links.map((l) => (
             <Link key={l.href} href={l.href}>{l.label}</Link>
           ))}
-          <button type="button" className="text-btn" onClick={() => window.dispatchEvent(new Event("open-command-menu"))}>
-            Search
-          </button>
-          <button type="button" className="text-btn theme-toggle" onClick={toggleScheme}>
-            <span className="to-dark">Dark<span className="sr-only"> theme</span></span>
-            <span className="to-light">Light<span className="sr-only"> theme</span></span>
-          </button>
-          <a href="mailto:iamsaquib.work@gmail.com" className="site-cta">Say hi</a>
         </nav>
+
+        <div className="site-tools">
+          <button type="button" className="icon-btn" aria-label="Search the site" title="Search (Ctrl or Cmd + K)"
+            onClick={() => window.dispatchEvent(new Event("open-command-menu"))}>
+            <Search />
+          </button>
+          <button type="button" className="icon-btn theme-toggle" onClick={toggleScheme}>
+            <span className="to-dark"><Moon /><span className="sr-only">Switch to dark theme</span></span>
+            <span className="to-light"><Sun /><span className="sr-only">Switch to light theme</span></span>
+          </button>
+          <a href={`mailto:${contact.email}`} className="btn" style={{ padding: "0.45rem 1.1rem" }}>Say Hi 👋</a>
+          <button type="button" className="icon-btn menu-btn" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <nav className="site-menu" aria-label="Mobile">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
+          ))}
+          <a href={`mailto:${contact.email}`} className="btn">Say Hi 👋</a>
+        </nav>
+      )}
     </header>
   );
 }
