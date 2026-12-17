@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
@@ -55,28 +55,15 @@ export default function CommandMenu({ items }: { items: CommandItem[] }) {
 
   return (
     <>
-      <button
-        type="button"
-        className="command-trigger"
-        onClick={() => setOpen(true)}
-        aria-label="Open command menu"
-        title="Search (Ctrl+K)"
-      >
-        <Search size={14} />
-        <span>Search</span>
-        <kbd>⌘K</kbd>
-      </button>
-
       {open && (
         <div className="command-overlay" onClick={() => setOpen(false)}>
           <div className="command-dialog" role="dialog" aria-modal="true" aria-label="Search site" onClick={(event) => event.stopPropagation()}>
             <div className="command-input-wrap">
-              <Search size={17} />
               <input
                 autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search pages, galleries, writing..."
+                placeholder="Search pages, case studies, writing"
               />
               <button type="button" onClick={() => setOpen(false)} aria-label="Close command menu">
                 <X size={16} />
@@ -101,142 +88,80 @@ export default function CommandMenu({ items }: { items: CommandItem[] }) {
       )}
 
       <style>{`
-        .command-trigger {
-          position: fixed;
-          right: 18px;
-          bottom: 18px;
-          z-index: 120;
-          height: 40px;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          border: 1px solid var(--hairline);
-          border-radius: 999px;
-          background: color-mix(in srgb, var(--card) 88%, transparent);
-          color: var(--dark);
-          padding: 0 10px 0 14px;
-          box-shadow: 0 12px 35px rgba(0,0,0,0.12);
-          backdrop-filter: blur(12px);
-          cursor: pointer;
-          font-size: 12px;
-          font-weight: 700;
-        }
-        .command-trigger kbd {
-          border: 1px solid var(--hairline);
-          border-radius: 7px;
-          padding: 2px 6px;
-          color: var(--muted);
-          font-size: 10px;
-          font-family: inherit;
-          background: var(--bg);
-        }
         .command-overlay {
           position: fixed;
           inset: 0;
           z-index: 9999;
-          background: rgba(0,0,0,0.38);
-          backdrop-filter: blur(8px);
+          background: color-mix(in srgb, var(--paper) 86%, transparent);
           display: flex;
           align-items: flex-start;
           justify-content: center;
-          padding: 16vh 20px 40px;
+          padding: 14vh 1.25rem 2.5rem;
         }
         .command-dialog {
-          width: min(620px, 100%);
-          border-radius: 14px;
-          background: var(--card);
-          border: 1px solid var(--hairline);
-          box-shadow: 0 24px 80px rgba(0,0,0,0.24);
-          overflow: hidden;
+          inline-size: min(38rem, 100%);
+          background: var(--paper);
+          border: 1.5px solid var(--ink);
         }
         .command-input-wrap {
-          height: 58px;
           display: flex;
           align-items: center;
-          gap: 12px;
-          padding: 0 16px;
-          border-bottom: 1px solid var(--hairline);
-          color: var(--muted);
+          gap: 0.75rem;
+          padding: 0.9rem 1rem;
+          border-block-end: 1.5px solid var(--ink);
         }
         .command-input-wrap input {
           flex: 1;
+          min-inline-size: 0;
           border: none;
           outline: none;
           font: inherit;
-          font-size: 15px;
+          font-size: 1.125rem;
           background: transparent;
-          color: var(--dark);
+          color: var(--ink);
         }
+        .command-input-wrap input::placeholder { color: var(--ink-2); }
         .command-input-wrap button {
           border: none;
           background: transparent;
-          color: var(--muted);
+          color: var(--ink);
           cursor: pointer;
           display: inline-flex;
         }
         .command-list {
-          max-height: 420px;
+          max-block-size: 26rem;
           overflow: auto;
-          padding: 10px;
+          padding: 0.5rem 0 0.75rem;
         }
-        .command-empty {
-          padding: 30px;
-          text-align: center;
-          color: var(--muted);
-          font-size: 13px;
-        }
-        .command-group + .command-group {
-          margin-top: 10px;
-        }
+        .command-empty { padding: 1.5rem 1rem; color: var(--ink-2); }
         .command-group-label {
-          padding: 8px 10px;
-          color: var(--light-text);
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
+          padding: 0.9rem 1rem 0.3rem;
+          font-family: var(--font-display), Georgia, serif;
+          font-weight: 700;
         }
         .command-item {
-          width: 100%;
+          inline-size: 100%;
           border: none;
-          border-radius: 9px;
           background: transparent;
           display: flex;
-          align-items: center;
+          align-items: baseline;
           justify-content: space-between;
-          gap: 16px;
-          padding: 11px 10px;
-          color: var(--dark);
+          gap: 1rem;
+          padding: 0.5rem 1rem;
+          color: var(--ink);
           cursor: pointer;
-          text-align: left;
+          text-align: start;
           font: inherit;
-          font-size: 14px;
-          font-weight: 650;
         }
-        .command-item:hover {
-          background: var(--bg);
+        .command-item:hover, .command-item:focus-visible {
+          background: var(--pen);
+          color: #fff;
+          outline: none;
         }
-        .command-item small {
-          color: var(--light-text);
-          font-size: 11px;
-          font-weight: 500;
-          white-space: nowrap;
-        }
-        @media (max-width: 560px) {
-          .command-trigger span,
-          .command-trigger kbd {
-            display: none;
-          }
-          .command-trigger {
-            width: 44px;
-            justify-content: center;
-            padding: 0;
-          }
-          .command-item {
-            align-items: flex-start;
-            flex-direction: column;
-            gap: 4px;
-          }
+        .command-item small { font-size: 0.8125rem; color: var(--ink-2); white-space: nowrap; }
+        .command-item:hover small, .command-item:focus-visible small { color: inherit; }
+        @media (max-width: 35rem) {
+          .command-item small { display: none; }
         }
       `}</style>
     </>

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Anek_Latin, Besley } from "next/font/google";
 import "./globals.css";
-import { MotionConfig } from "framer-motion";
 import CommandMenu from "./components/CommandMenu";
 import { commandItems, siteUrl } from "./site-data";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-display" });
+/* Besley: a Clarendon-style slab for headings. Anek Latin (Ek Type, India) for text. */
+const display = Besley({ subsets: ["latin"], variable: "--font-display" });
+const text = Anek_Latin({ subsets: ["latin"], variable: "--font-text" });
+
+/* Applies a stored light/dark override before first paint. See SiteHeader. */
+const schemeScript = `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,17 +60,19 @@ const personSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} antialiased`}>
+    <html lang="en" className={`${display.variable} ${text.variable} antialiased`}>
+      <head>
+        <meta name="color-scheme" content="light dark" suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: schemeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <MotionConfig reducedMotion="user">
-          {children}
-          <CommandMenu items={commandItems} />
-        </MotionConfig>
+        {children}
+        <CommandMenu items={commandItems} />
       </body>
     </html>
   );
