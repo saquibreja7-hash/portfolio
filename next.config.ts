@@ -12,6 +12,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Lets a case-study image morph from the homepage timeline into its page.
+  experimental: {
+    viewTransition: true,
+  },
   images: {
     remotePatterns: [
       {

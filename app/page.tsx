@@ -1,10 +1,17 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import Tally from "./components/Tally";
-import TapCounter from "./components/TapCounter";
-import ContactQr from "./components/ContactQr";
+import TallyProbe from "./components/TallyProbe";
+import TapTally from "./components/TapTally";
+import ScamGame from "./components/ScamGame";
+import EntryPass from "./components/EntryPass";
+import PosterStack from "./components/PosterStack";
+import DelhiClock from "./components/DelhiClock";
+import PhotoTile from "./components/PhotoTile";
+import ContactQr, { QrSvg } from "./components/ContactQr";
 import { Arrow } from "./components/icons";
 import { articles } from "./blog/articles";
 import { caseStudies } from "./work/case-studies";
@@ -26,21 +33,16 @@ export default function Home() {
         <section className="wrap bento" aria-label="Introduction">
           <div className="tile tile-sun b-intro">
             <p className="b-hello">Hello, I&apos;m</p>
-            <h1>Saquib Jamil</h1>
+            <h1>
+              Saquib Jamil
+              <svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 8C48 3 92 10.5 150 6.5S252 4 297 8" pathLength={1} vectorEffect="non-scaling-stroke" />
+              </svg>
+            </h1>
             <p className="b-tagline">I run trust and safety programmes and build the systems behind them.</p>
           </div>
 
-          <div className="tile b-photo">
-            <Image
-              src="/photo-cutout.png"
-              alt="Saquib Jamil"
-              fill
-              priority
-              sizes="(max-width: 44rem) 100vw, (max-width: 64rem) 33vw, 18rem"
-              style={{ objectFit: "cover", objectPosition: "center bottom" }}
-            />
-            <span className="b-place">New Delhi, India</span>
-          </div>
+          <PhotoTile />
 
           <Link href={`/work/${feature.slug}`} className="tile b-feature">
             <div className="b-feature-img">
@@ -55,32 +57,39 @@ export default function Home() {
             </div>
           </Link>
 
-          <TapCounter />
+          <ScamGame />
 
-          <Link href="/work/csr-communications" className="tile b-grow">
-            <p className="tile-label">CSR on LinkedIn</p>
-            <div className="b-bars" aria-hidden="true">
-              <span style={{ blockSize: "40%", background: "var(--ink)" }} />
-              <span style={{ blockSize: "100%", background: "var(--ink)" }} />
-            </div>
-            <p className="b-fig">
-              7,000 to 17,500
-              <small>followers</small>
-            </p>
-            <Arrow className="tile-arrow tile-go" />
-          </Link>
+          <TapTally />
 
           <div className="tile b-now">
-            <p className="tile-label">Currently</p>
-            <div className="b-now-row">
-              <div className="b-now-thumb">
-                <Image src="/gallery/tasi-cover.png" alt="" fill sizes="4rem" style={{ objectFit: "cover" }} />
-              </div>
-              <div>
-                <p className="b-now-title">Project Coordinator, Trust &amp; Safety</p>
-                <p className="b-now-org">Centre for Social Research</p>
-              </div>
+            <div>
+              <p className="tile-label">Currently</p>
+              <p className="b-now-title" style={{ marginBlockStart: "0.5rem" }}>Project Coordinator, Trust &amp; Safety</p>
+              <p className="b-now-org">Centre for Social Research</p>
             </div>
+            <DelhiClock />
+          </div>
+
+          <PosterStack />
+
+          <EntryPass qr={<QrSvg />} />
+
+          <div className="tile tile-ink b-connect">
+            <p className="tile-label">Contact</p>
+            <ul>
+              <li>
+                <a href={`mailto:${contact.email}`}>Email <Arrow /></a>
+              </li>
+              <li>
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
+              </li>
+              <li>
+                <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
+              </li>
+              <li>
+                <a href={contact.resume} download>Resume (PDF)</a>
+              </li>
+            </ul>
           </div>
 
           <Link href="/work/grosafe-india" className="tile tile-sage b-reach">
@@ -100,42 +109,6 @@ export default function Home() {
             </div>
             <Arrow className="tile-arrow tile-go" />
           </Link>
-
-          <Link href="/work/tasi-2026" className="tile tile-ink b-tasi">
-            <div>
-              <p className="tile-label tile-title">TASI 2026 platform</p>
-              <p className="b-sub">Registration, ticketing and QR check-in. I built it and run it.</p>
-            </div>
-            <span className="b-more" style={{ paddingBlockStart: 0 }}>Case study</span>
-            <Arrow className="tile-arrow tile-go" />
-          </Link>
-
-          <div className="tile b-orgs">
-            <p className="tile-label">Worked with</p>
-            <ul>
-              {orgs.map((org) => (
-                <li key={org}>{org}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="tile tile-sun b-connect">
-            <p className="tile-label">Contact</p>
-            <ul>
-              <li>
-                <a href={`mailto:${contact.email}`}>Email <Arrow /></a>
-              </li>
-              <li>
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
-              </li>
-              <li>
-                <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
-              </li>
-              <li>
-                <a href={contact.resume} download>Resume (PDF)</a>
-              </li>
-            </ul>
-          </div>
         </section>
 
         {/* Work timeline */}
@@ -155,9 +128,11 @@ export default function Home() {
                       <span className="tl-dot" aria-hidden="true" />
                       <article className="tl-card">
                         <Link href={`/work/${cs.slug}`}>
-                          <span className="tl-shot">
-                            <Image src={cs.image} alt="" fill sizes="(max-width: 48rem) 90vw, 27rem" style={{ objectFit: "cover" }} />
-                          </span>
+                          <ViewTransition name={`work-${cs.slug}`}>
+                            <span className="tl-shot">
+                              <Image src={cs.image} alt="" fill sizes="(max-width: 48rem) 90vw, 27rem" style={{ objectFit: "cover" }} />
+                            </span>
+                          </ViewTransition>
                           <span className="tl-body">
                             <span className="tl-cat">{cs.category}</span>
                             <h4>{cs.title}</h4>
@@ -206,6 +181,8 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <h3>Worked with</h3>
+              <p style={{ color: "var(--ink-2)" }}>{orgs.join(", ")}.</p>
               <h3>Skills</h3>
               <dl className="skills">
                 {skills.map((skill) => (
@@ -240,11 +217,16 @@ export default function Home() {
                     )}
                   </p>
                 </figcaption>
-                <Tally count={item.marks} seed={i} />
+                <TallyProbe total={item.marks} label={item.label} unit={item.unit}>
+                  <Tally count={item.marks} seed={i} />
+                </TallyProbe>
               </figure>
             ))}
           </div>
-          <p className="count-note">Where a figure ends in a plus, the marks show the round number before it.</p>
+          <p className="count-note">
+            Point at any group of marks to see which five it stands for. Where a figure ends in a plus, the marks
+            show the round number before it.
+          </p>
         </section>
 
         {/* Experience and education */}

@@ -2,7 +2,7 @@ import qrcode from "qrcode-generator";
 import { contact } from "../site-data";
 
 /* A QR code that saves a contact card. Built on the server, drawn as one path. */
-export default function ContactQr() {
+export function QrSvg() {
   const vcard = [
     "BEGIN:VCARD",
     "VERSION:3.0",
@@ -28,13 +28,17 @@ export default function ContactQr() {
   }
 
   return (
+    <svg className="qr" viewBox={`0 0 ${n} ${n}`} role="img" aria-label="QR code with Saquib Jamil's contact card" shapeRendering="crispEdges">
+      <path d={d} fill="#000" />
+    </svg>
+  );
+}
+
+export default function ContactQr() {
+  return (
     <figure className="contact-qr">
-      <svg viewBox={`0 0 ${n} ${n}`} role="img" aria-label="QR code with Saquib Jamil's contact card" shapeRendering="crispEdges">
-        <path d={d} fill="#000" />
-      </svg>
-      <figcaption>
-        Scan to save my contact card. I built the QR check-in for TASI 2026.
-      </figcaption>
+      <QrSvg />
+      <figcaption>Scan to save my contact card. I built the QR check-in for TASI 2026.</figcaption>
     </figure>
   );
 }

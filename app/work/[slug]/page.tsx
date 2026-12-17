@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -69,9 +70,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </div>
           </dl>
 
-          <div className="page-figure">
-            <Image src={cs.image} alt={`${cs.title} preview`} fill priority sizes="(max-width: 74rem) 100vw, 68rem" style={{ objectFit: "cover" }} />
-          </div>
+          <ViewTransition name={`work-${cs.slug}`}>
+            <div className="page-figure">
+              <Image src={cs.image} alt={`${cs.title} preview`} fill priority sizes="(max-width: 74rem) 100vw, 68rem" style={{ objectFit: "cover" }} />
+            </div>
+          </ViewTransition>
 
           <div className="prose">
             <h2>Operating context</h2>
