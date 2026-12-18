@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Saquib Jamil | Operations & Trust and Safety",
+    name: "Saquib Jamil | Trust & Safety Policy and Communications",
     short_name: "Saquib Jamil",
     description:
-      "Portfolio of Saquib Jamil, an operations and trust and safety professional and product builder in New Delhi.",
+      "Portfolio of Saquib Jamil, working on trust and safety policy, advocacy and communications in New Delhi.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

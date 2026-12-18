@@ -77,10 +77,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </ViewTransition>
 
           <div className="prose">
-            <h2>Operating context</h2>
+            <h2>Context</h2>
             <p>{cs.context}</p>
 
-            <h2>Operational challenge</h2>
+            <h2>The challenge</h2>
             <p>{cs.operationalChallenge}</p>
 
             <h2>Workflow</h2>
@@ -107,7 +107,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               ))}
             </ul>
 
-            <h2>Tools and operating artefacts</h2>
+            <h2>Tools and artefacts</h2>
             <p>{cs.tools.join(", ")}.</p>
 
             <h2>Relevant for</h2>

@@ -8,21 +8,24 @@ import TallyProbe from "./components/TallyProbe";
 import TapTally from "./components/TapTally";
 import ScamGame from "./components/ScamGame";
 import EntryPass from "./components/EntryPass";
-import PosterStack from "./components/PosterStack";
+import PhotoStack from "./components/PhotoStack";
+import BrandMark from "./components/BrandMark";
 import DelhiClock from "./components/DelhiClock";
 import PhotoTile from "./components/PhotoTile";
 import ContactQr, { QrSvg } from "./components/ContactQr";
 import { Arrow } from "./components/icons";
 import { articles } from "./blog/articles";
 import { caseStudies } from "./work/case-studies";
-import { contact, counts, orgs, practiceAreas, record, samples, skills, workGroups } from "./site-data";
+import { contact, counts, currently, orgs, practiceAreas, record, samples, skills, workedWith, workGroups } from "./site-data";
 
 const bySlug = new Map(caseStudies.map((cs) => [cs.slug, cs]));
 const sides = new Map(
   workGroups.flatMap((group) => group.slugs).map((slug, i) => [slug, i % 2 === 0 ? "tl-left" : "tl-right"]),
 );
 const countTones = ["tile-sun", "", "tile-sage", "", "tile-ink", ""];
-const feature = bySlug.get("meri-asmita")!;
+const meri = bySlug.get("meri-asmita")!;
+const love = bySlug.get("lets-love")!;
+const latest = articles[0];
 
 export default function Home() {
   return (
@@ -39,18 +42,22 @@ export default function Home() {
                 <path d="M3 8C48 3 92 10.5 150 6.5S252 4 297 8" pathLength={1} vectorEffect="non-scaling-stroke" />
               </svg>
             </h1>
-            <p className="b-tagline">I run trust and safety programmes and build the systems behind them.</p>
+            <p className="b-tagline">
+              I work on trust and safety policy, advocacy and communications in India: coalition briefings,
+              public campaigns, and tools for survivors.
+            </p>
           </div>
 
           <PhotoTile />
 
-          <Link href={`/work/${feature.slug}`} className="tile b-feature">
+          <Link href={`/work/${meri.slug}`} className="tile b-feature b-meri">
             <div className="b-feature-img">
-              <Image src={feature.image} alt="" fill sizes="(max-width: 44rem) 100vw, 18rem" style={{ objectFit: "cover", objectPosition: "top" }} />
+              <Image src={meri.image} alt="" fill sizes="(max-width: 44rem) 100vw, 18rem" style={{ objectFit: "cover", objectPosition: "top" }} />
             </div>
             <div className="b-feature-text">
-              <h2 className="tile-title">{feature.title}</h2>
-              <p>A trauma-informed NCII reporting platform I founded. Selected for Cloudflare for Startups.</p>
+              <p className="tile-label">Product spotlight</p>
+              <h2 className="tile-title">{meri.title}</h2>
+              <p>Helps survivors of intimate image abuse generate a legally grounded takedown notice. Open source.</p>
               <span className="b-more">
                 Case study <Arrow />
               </span>
@@ -59,7 +66,24 @@ export default function Home() {
 
           <ScamGame />
 
-          <TapTally />
+          {currently ? (
+            <div className="tile b-writing">
+              <p className="tile-label">Currently {currently.kind.toLowerCase()}</p>
+              <div>
+                <p className="b-writing-title">{currently.title}</p>
+                {currently.by && <p className="b-sub">{currently.by}</p>}
+              </div>
+            </div>
+          ) : (
+            <Link href={`/blog/${latest.slug}`} className="tile b-writing">
+              <p className="tile-label">Latest writing</p>
+              <div>
+                <p className="b-writing-title tile-title">{latest.title}</p>
+                <p className="b-sub">{latest.date}</p>
+              </div>
+              <Arrow className="tile-arrow tile-go" />
+            </Link>
+          )}
 
           <div className="tile b-now">
             <div>
@@ -70,11 +94,23 @@ export default function Home() {
             <DelhiClock />
           </div>
 
-          <PosterStack />
+          <PhotoStack />
 
           <EntryPass qr={<QrSvg />} />
 
-          <div className="tile tile-ink b-connect">
+          <Link href={`/work/${love.slug}`} className="tile tile-ink b-feature b-love">
+            <div className="b-feature-img">
+              <Image src={love.image} alt="" fill sizes="(max-width: 44rem) 100vw, 18rem" style={{ objectFit: "cover", objectPosition: "top" }} />
+            </div>
+            <div className="b-feature-text">
+              <p className="tile-label">Product spotlight</p>
+              <h2 className="tile-title">{love.title}</h2>
+              <p>A private couples app I built and run on Google Play.</p>
+            </div>
+            <Arrow className="tile-arrow tile-go" />
+          </Link>
+
+          <div className="tile tile-sage b-connect">
             <p className="tile-label">Contact</p>
             <ul>
               <li>
@@ -92,29 +128,31 @@ export default function Home() {
             </ul>
           </div>
 
-          <Link href="/work/grosafe-india" className="tile tile-sage b-reach">
+          <TapTally />
+
+          <div className="tile b-orgs">
             <div>
-              <p className="tile-label tile-title">GroSafe India</p>
-              <p className="b-sub">Digital-safety sessions in schools and NGOs</p>
+              <p className="tile-label">Worked with</p>
+              <p className="b-sub">
+                Technology companies I&apos;ve worked with through the Trust and Safety India Festival and the Centre
+                for Social Research.
+              </p>
             </div>
-            <div className="b-nums">
-              <div>
-                <strong>100+</strong>
-                <span>sessions</span>
-              </div>
-              <div>
-                <strong>2,000+</strong>
-                <span>students</span>
-              </div>
-            </div>
-            <Arrow className="tile-arrow tile-go" />
-          </Link>
+            <ul className="logos">
+              {workedWith.map((org) => (
+                <li key={org.name} className={"wordmark" in org ? "is-wordmark" : undefined}>
+                  {"icon" in org && <BrandMark icon={org.icon} />}
+                  <span className={"wordmark" in org ? "sr-only" : undefined}>{org.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* Work timeline */}
         <section id="work" className="wrap section" aria-labelledby="work-title">
           <h2 id="work-title" className="section-title">Work</h2>
-          <p className="section-intro">{caseStudies.length} case studies in three chapters.</p>
+          <p className="section-intro">{caseStudies.length} case studies in three chapters, policy and advocacy first.</p>
           <div className="tl">
             <div className="tl-line" aria-hidden="true"><span /></div>
             {workGroups.map((group) => (
@@ -154,21 +192,21 @@ export default function Home() {
           <div className="practice">
             <div className="practice-prose">
               <p>
-                I bring structure to complex programmes: defining the next action, keeping stakeholders
-                aligned, tracking dependencies, documenting decisions, and moving work from planning
-                through delivery and follow-up.
+                I work on trust and safety in India from the policy and communications side. At the Centre for
+                Social Research I serve as secretariat for the Alliance for Cyber Trust and Safety, India&apos;s
+                first multi-stakeholder cyber trust and safety coalition, and write the briefing documents and
+                position papers its 16 member organisations put their name to.
               </p>
               <p>
-                At the Centre for Social Research, I coordinate trust and safety work involving technology
-                companies, policymakers, researchers, civil-society organisations, schools, NGOs, and
-                international partners. Communication is part of the operating system: clear briefs,
-                meeting notes, action trackers, outreach, reporting, and escalation paths.
+                Before that I was CSR&apos;s Communications Associate. I delivered communications for TASI 2025, which
+                brought 500+ attendees and 100+ speakers from 15+ countries to New Delhi, produced the annual
+                report and quarterly newsletters, and ran campaigns for 16 Days of Activism, Human Rights Day and
+                CSW. CSR&apos;s LinkedIn following grew from 7,000 to 17,500 in that time.
               </p>
               <p>
-                I also build and ship products. Meri Asmita turns a difficult NCII reporting journey into
-                a privacy-preserving workflow, while Let&apos;s Love is a live consumer app on Google Play.
-                Both sharpen how I think about users, systems, trade-offs, release discipline, and
-                continuous improvement.
+                I also handle survivor-facing StopNCII.org cases and wrote the trauma-informed guides that explain
+                the reporting pathways. That work led to Meri Asmita, an open-source platform that helps survivors
+                of intimate image abuse generate a legally grounded takedown notice.
               </p>
             </div>
             <div className="practice-aside">
@@ -181,7 +219,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <h3>Worked with</h3>
+              <h3>Organisations</h3>
               <p style={{ color: "var(--ink-2)" }}>{orgs.join(", ")}.</p>
               <h3>Skills</h3>
               <dl className="skills">
@@ -194,6 +232,28 @@ export default function Home() {
               </dl>
             </div>
           </div>
+        </section>
+
+        {/* Writing */}
+        <section id="writing" className="wrap section" aria-labelledby="writing-title">
+          <h2 id="writing-title" className="section-title">Writing</h2>
+          <p className="section-intro">Articles on trust and safety, AI governance, online harms and digital rights.</p>
+          <ul className="post-list">
+            {articles.slice(0, 3).map((article) => (
+              <li key={article.slug}>
+                <time>{article.date}</time>
+                <div>
+                  <h3>
+                    <Link href={`/blog/${article.slug}`}>{article.title}</Link>
+                  </h3>
+                  <p>{article.excerpt}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="section-more">
+            <Link href="/blog" className="pen-link">All writing</Link>
+          </p>
         </section>
 
         {/* Keeping count */}
@@ -263,35 +323,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Writing */}
-        <section id="writing" className="wrap section" aria-labelledby="writing-title">
-          <h2 id="writing-title" className="section-title">Writing</h2>
-          <p className="section-intro">Articles on trust and safety, AI governance, online harms and digital rights.</p>
-          <ul className="post-list">
-            {articles.slice(0, 3).map((article) => (
-              <li key={article.slug}>
-                <time>{article.date}</time>
-                <div>
-                  <h3>
-                    <Link href={`/blog/${article.slug}`}>{article.title}</Link>
-                  </h3>
-                  <p>{article.excerpt}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="section-more">
-            <Link href="/blog" className="pen-link">All writing</Link>
-          </p>
-        </section>
-
         {/* Contact */}
         <section id="contact" className="wrap section" aria-labelledby="contact-title">
           <div className="tile tile-sun contact-card">
             <h2 id="contact-title" className="section-title">Get in touch</h2>
             <p className="section-intro">
-              I&apos;m interested in operations, programme, trust and safety, community, partnerships and
-              product-operations roles in technology and mission-driven organisations.
+              I&apos;m interested in trust and safety policy, advocacy and communications roles, and in
+              communications roles more widely. Based in New Delhi and open to remote work or relocation.
             </p>
             <a href={`mailto:${contact.email}`} className="contact-email">{contact.email}</a>
             <div className="contact-rest">

@@ -1,5 +1,5 @@
 import qrcode from "qrcode-generator";
-import { contact } from "../site-data";
+import { contact } from "../profile";
 
 /* A QR code that saves a contact card. Built on the server, drawn as one path. */
 export function QrSvg() {

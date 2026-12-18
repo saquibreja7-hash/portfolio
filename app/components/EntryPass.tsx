@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import Modal from "./Modal";
 import { Arrow } from "./icons";
-import { contact } from "../site-data";
+import { contact } from "../profile";
 
 function today() {
   return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

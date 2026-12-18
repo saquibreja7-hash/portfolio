@@ -24,10 +24,10 @@
   &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 
   --paper: light-dark(#ffffff, #141414);
-  --tile: light-dark(#f0f0ed, #212120);
-  --ink: light-dark(#1b1b19, #eeeeea);
+  --tile: light-dark(#f3f1ec, #22211f);
+  --ink: light-dark(#1c1b19, #f0eee9);
   --ink-2: light-dark(#575753, #a9a9a4);
-  --rule: light-dark(#d9d9d5, #383836);
+  --rule: light-dark(#dcd9d2, #3a3835);
   --pen: light-dark(#2f6243, #8fc7a0);
 
   --sun: #f5c518;
@@ -214,24 +214,27 @@ a.tile:hover .tile-title { text-decoration: underline; text-decoration-thickness
 .bento {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: minmax(17.5rem, auto) minmax(11rem, auto) minmax(13rem, auto);
+  grid-template-rows: minmax(17.5rem, auto) minmax(11rem, auto) minmax(13rem, auto) auto;
   grid-template-areas:
-    "intro  intro  photo   feature"
-    "game   tap    photo   now"
-    "stack  pass   connect reach";
+    "intro  intro   photo  meri"
+    "game   writing photo  now"
+    "stack  pass    love   connect"
+    "tap    orgs    orgs   orgs";
   gap: 1rem;
   padding-block-start: clamp(2.5rem, 5vw, 3.5rem);
 }
 .b-intro { grid-area: intro; }
 .b-photo { grid-area: photo; }
-.b-feature { grid-area: feature; }
+.b-meri { grid-area: meri; }
 .b-game { grid-area: game; }
-.b-tap { grid-area: tap; }
+.b-writing { grid-area: writing; }
 .b-now { grid-area: now; }
 .b-stack { grid-area: stack; }
 .b-pass { grid-area: pass; }
+.b-love { grid-area: love; }
 .b-connect { grid-area: connect; }
-.b-reach { grid-area: reach; }
+.b-tap { grid-area: tap; }
+.b-orgs { grid-area: orgs; }
 
 /* A tile that is one big button. */
 .tile-btn {
@@ -317,8 +320,37 @@ a.tile:hover .tile-title { text-decoration: underline; text-decoration-thickness
   overflow: hidden;
 }
 .b-feature-text { display: flex; flex-direction: column; flex: 1; padding: 0.9rem 0.65rem 0.5rem; }
-.b-feature-text h2 { font-size: 1.375rem; }
-.b-feature-text p { margin-block-start: 0.3rem; color: var(--ink-2); font-size: 0.9375rem; text-wrap: pretty; }
+.b-feature-text h2 { margin-block-start: 0.15rem; font-size: 1.375rem; }
+.b-feature-text p:not(.tile-label) { margin-block-start: 0.3rem; color: var(--ink-2); font-size: 0.9375rem; text-wrap: pretty; }
+.b-feature-text .tile-label { font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); }
+.tile-ink .b-feature-text p:not(.tile-label), .tile-ink .b-feature-text .tile-label { color: rgb(255 255 255 / 0.8); }
+
+.b-writing { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
+.b-writing .tile-label { padding-inline-end: 1.5rem; }
+.b-writing-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+/* Worked with: each company's own mark beside its name, always on white. */
+.b-orgs {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  align-items: center;
+  background: #fff;
+  color: var(--on-light);
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+}
+.b-orgs .b-sub { opacity: 0.75; }
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.75rem; list-style: none; }
+.logos li { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 1rem; }
+.logos svg { flex: none; inline-size: 1.5rem; block-size: 1.5rem; }
+.logos .is-wordmark svg { inline-size: 5.5rem; block-size: 0.84rem; }
 .b-more { display: inline-flex; align-items: center; gap: 0.35rem; margin-block-start: auto; padding-block-start: 0.75rem; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
 a.b-more:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .b-sub { margin-block-start: 0.2rem; font-size: 0.875rem; opacity: 0.85; text-wrap: pretty; }
@@ -340,7 +372,7 @@ a.b-more:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 /* Tally tile: strokes drawn one tap at a time */
 .tap-marks { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; min-block-size: 2.4rem; }
 .tap-marks svg { inline-size: 2rem; block-size: 2.4rem; overflow: visible; }
-.tap-marks path { fill: none; stroke: var(--pen); stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 1; }
+.tap-marks path { fill: none; stroke: var(--mark); stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 1; }
 
 .b-now { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
 .b-now-title { font-family: var(--font-display), Georgia, serif; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; }
@@ -983,13 +1015,15 @@ a.b-more:hover { text-decoration: underline; text-decoration-thickness: 2px; }
     grid-template-rows: none;
     grid-auto-rows: minmax(11rem, auto);
     grid-template-areas:
-      "intro   intro  photo"
-      "intro   intro  photo"
-      "feature game   tap"
-      "feature now    reach"
-      "stack   stack  pass"
-      "connect connect pass";
+      "intro   intro   photo"
+      "intro   intro   photo"
+      "meri    game    writing"
+      "meri    now     pass"
+      "stack   stack   love"
+      "tap     connect love"
+      "orgs    orgs    orgs";
   }
+  .b-orgs { grid-template-columns: minmax(0, 1fr); }
   .count-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .practice { grid-template-columns: minmax(0, 1fr); }
   .record li { grid-template-columns: 8.5rem minmax(0, 1fr); }
@@ -1006,19 +1040,20 @@ a.b-more:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 }
 
 @media (max-width: 44rem) {
-  .site-links { gap: 0 1rem; font-size: 0.9375rem; }
-  .site-links .btn { display: none; }
+  .site-links { gap: 0 1.1rem; }
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
     grid-template-areas:
       "intro   intro"
       "photo   photo"
-      "game    tap"
-      "feature feature"
+      "game    writing"
+      "meri    meri"
       "now     now"
       "stack   stack"
-      "pass    reach"
+      "pass    tap"
+      "love    love"
+      "orgs    orgs"
       "connect connect";
   }
   .b-photo { --pop: 0.4rem; }

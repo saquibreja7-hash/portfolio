@@ -16,7 +16,7 @@ export default function TapTally() {
   const gateCount = Math.ceil(count / 5);
 
   return (
-    <div className="tile b-tap">
+    <div className="tile tile-ink b-tap">
       <button type="button" className="tile-btn" onClick={add} aria-label={`Add a tally mark. ${count} so far.`}>
         <span>
           <span className="tile-label" style={{ display: "block" }}>Keep count</span>

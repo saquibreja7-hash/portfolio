@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { contact } from "../site-data";
+import FooterTools from "./FooterTools";
+import { contact } from "../profile";
 
 export default function SiteFooter() {
   return (
@@ -11,6 +12,7 @@ export default function SiteFooter() {
           <Link href="/blog">Writing</Link>
           <a href={`mailto:${contact.email}`}>Email</a>
           <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <FooterTools />
         </nav>
       </div>
     </footer>

@@ -3,17 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Arrow } from "./icons";
+import { stack } from "../profile";
 
-const posters = [
-  { src: "/gallery/16days-activism.png", alt: "16 Days of Activism campaign post" },
-  { src: "/gallery/annual-report.png", alt: "Annual report cover" },
-  { src: "/gallery/csr-news.png", alt: "CSR news post" },
-  { src: "/gallery/gender-philosophy.png", alt: "Gender philosophy poster" },
-  { src: "/gallery/awareness-post.png", alt: "Awareness campaign post" },
-];
+const posters = stack.photos;
 
-/* A fanned stack of real design samples. Tap the stack to send the top one to the back. */
-export default function PosterStack() {
+/* A fanned stack of photos, set in site-data. Tap the stack to send the top one to the back. */
+export default function PhotoStack() {
   const [top, setTop] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
 
@@ -29,13 +24,15 @@ export default function PosterStack() {
   return (
     <div className="tile b-stack">
       <div className="stack-text">
-        <p className="tile-label">Design samples</p>
-        <p className="b-sub">Tap to flip.</p>
-        <Link href="/#samples" className="b-more">
-          All 950+ <Arrow />
-        </Link>
+        <p className="tile-label">{stack.label}</p>
+        <p className="b-sub">{stack.hint}</p>
+        {stack.more && (
+          <Link href={stack.more.href} className="b-more">
+            {stack.more.text} <Arrow />
+          </Link>
+        )}
       </div>
-      <button type="button" className="stack" onClick={flip} aria-label={`Next sample. Showing ${posters[top].alt}.`}>
+      <button type="button" className="stack" onClick={flip} aria-label={`Next photo. Showing ${posters[top].alt}.`}>
         {posters.map((poster, i) => {
           const depth = (i - top + posters.length) % posters.length;
           return (

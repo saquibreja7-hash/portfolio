@@ -14,22 +14,22 @@ const schemeScript = `try{var s=localStorage.getItem("color-scheme");if(s==="lig
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Saquib Jamil - Operations & Trust and Safety",
+    default: "Saquib Jamil - Trust & Safety Policy, Advocacy and Communications",
     template: "%s | Saquib Jamil",
   },
-  description: "Operations and Trust & Safety professional coordinating multi-stakeholder programmes, community operations, digital-safety initiatives, and live technology products.",
+  description: "Trust and safety professional in New Delhi working on policy, advocacy and communications: coalition briefings and position papers, public campaigns, survivor support, and tools such as Meri Asmita.",
   authors: [{ name: "Saquib Jamil" }],
   openGraph: {
     type: "website",
     siteName: "Saquib Jamil",
-    title: "Saquib Jamil - Operations & Trust and Safety",
-    description: "Operations and Trust & Safety professional coordinating multi-stakeholder programmes, community operations, digital-safety initiatives, and live technology products.",
+    title: "Saquib Jamil - Trust & Safety Policy, Advocacy and Communications",
+    description: "Trust and safety professional in New Delhi working on policy, advocacy and communications: coalition briefings and position papers, public campaigns, survivor support, and tools such as Meri Asmita.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saquib Jamil - Operations & Trust and Safety",
-    description: "Operations and Trust & Safety professional coordinating multi-stakeholder programmes, community operations, digital-safety initiatives, and live technology products.",
+    title: "Saquib Jamil - Trust & Safety Policy, Advocacy and Communications",
+    description: "Trust and safety professional in New Delhi working on policy, advocacy and communications: coalition briefings and position papers, public campaigns, survivor support, and tools such as Meri Asmita.",
   },
 };
 

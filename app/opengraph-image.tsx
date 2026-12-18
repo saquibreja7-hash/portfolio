@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Saquib Jamil | Operations & Trust and Safety";
+export const alt = "Saquib Jamil | Trust & Safety Policy, Advocacy and Communications";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           Saquib Jamil
         </div>
         <div style={{ display: "flex", fontSize: 64, fontWeight: 700, color: "#16171a", lineHeight: 1.08, maxWidth: 960 }}>
-          I run trust and safety programmes and build the systems behind them.
+          Trust and safety policy, advocacy and communications.
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#55575d", marginTop: 36 }}>
           Project Coordinator, Centre for Social Research, New Delhi

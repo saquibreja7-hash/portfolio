@@ -23,8 +23,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "tasi-2026",
     title: "Trust and Safety India Festival 2026",
-    category: "Programme & Event Operations",
-    role: "Programme Operations and Stakeholder Coordination",
+    category: "Convening and stakeholder engagement",
+    role: "Programme and stakeholder coordination",
     audience: "Civil society, technology companies, policy stakeholders, researchers, public sector",
     outputs: "Speaker workflows, sponsor correspondence, briefing notes, run-of-show, registration and check-in operations",
     proof: "Planned 600+ stakeholder national convening",
@@ -53,7 +53,7 @@ export const caseStudies: CaseStudy[] = [
       "Building the operating system for TASI 2026: stakeholder coordination, programme delivery, and a production platform that carries the event journey from registration to on-site check-in.",
     tools: ["Stakeholder trackers", "Briefing notes", "Run-of-show", "Meeting documentation", "Partner updates"],
     relevantFor:
-      "Programme operations, events, stakeholder coordination, trust and safety, public engagement, policy communications and product operations.",
+      "Events, stakeholder engagement, trust and safety, public engagement and policy communications.",
     tags: ["TASI", "Events", "Stakeholder Comms"],
     image: "/gallery/tasi-cover.png",
     link: "https://trustandsafetyindia.org/",
@@ -61,11 +61,11 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "acts-secretariat",
     title: "ACTS Secretariat",
-    category: "Coalition & Secretariat Operations",
-    role: "Secretariat Operations",
+    category: "Coalition policy and advocacy",
+    role: "Secretariat: briefings, position papers and coordination",
     audience: "Civil society, technology, policy, research, and international stakeholders",
     outputs: "Meeting cadence, action tracking, partner communication, briefing materials, coalition documentation",
-    proof: "Secretariat operations across 16 member organisations",
+    proof: "Briefings and position papers for a 16-member coalition",
     context:
       "ACTS (Alliance for Cyber Trust and Safety) is India's first multi-stakeholder cyber trust and safety coalition, co-founded by the Centre for Social Research and The Dialogue. Its 16 member organisations include CRY, Breakthrough, Feminism in India and Red Dot Foundation.",
     operationalChallenge:
@@ -90,15 +90,15 @@ export const caseStudies: CaseStudy[] = [
       "Maintained the coordination layer that turns alliance discussions into documented actions, partner follow-through, and usable coalition outputs.",
     tools: ["Meeting agendas", "Action trackers", "Partner briefs", "Stakeholder correspondence", "Coalition updates"],
     relevantFor:
-      "Policy roles, diplomatic roles, media relations operations, stakeholder engagement, communications coordination, public affairs.",
+      "Policy roles, public affairs, stakeholder engagement, communications coordination and media relations.",
     tags: ["ACTS", "Policy", "Coordination"],
     image: "/gallery/acts-secretariat-cover.png",
   },
   {
     slug: "grosafe-india",
     title: "GroSafe India",
-    category: "Programme Implementation & Outreach Operations",
-    role: "School and Partner Operations Lead",
+    category: "Child online safety outreach",
+    role: "School outreach lead",
     audience: "Schools, partners, and community-facing stakeholders",
     outputs: "School pipeline, proposals, follow-up, consent and assent, scheduling, evaluation, documentation",
     proof: "100+ digital-safety sessions reaching 2,000+ students aged 13-17",
@@ -133,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "meri-asmita",
     title: "Meri Asmita",
-    category: "Product & Safety Operations",
+    category: "Safety product",
     role: "Founder and Product Builder",
     audience: "NCII survivors, digital rights and trust & safety communities",
     outputs: "Open-source platform: URL-only intake, case documentation, takedown notices, FIR PDFs and escalation workflows",
@@ -172,7 +172,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "lets-love",
     title: "Let's Love",
-    category: "Consumer Product Operations",
+    category: "Consumer product",
     role: "Founder and Developer",
     audience: "Couples using a private shared digital space",
     outputs: "Product definition, feature prioritisation, user flows, development, testing, release, iteration",
@@ -211,11 +211,11 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "stop-ncii",
     title: "StopNCII Survivor Support",
-    category: "Trust & Safety & Survivor-Support Operations",
-    role: "Survivor-Support and Escalation Operations",
+    category: "Survivor support and redressal",
+    role: "Survivor-facing casework and redressal guides",
     audience: "People seeking removal of non-consensual intimate images in India",
     outputs: "Trauma-informed guidance, platform escalations, cybercrime.gov.in and StopNCII pathways",
-    proof: "Survivor-facing support through CSR's NGO partnership",
+    proof: "Survivor-facing casework and trauma-informed redressal guides",
     context:
       "Through CSR's NGO partnership with StopNCII.org, survivors seeking removal of non-consensual intimate images need clear, careful support across platform and public-reporting pathways.",
     operationalChallenge:
@@ -241,18 +241,18 @@ export const caseStudies: CaseStudy[] = [
       "Made complex reporting routes more understandable and usable for people navigating a sensitive form of online harm.",
     tools: ["StopNCII.org", "cybercrime.gov.in", "Trauma-informed communication", "Platform escalation pathways"],
     relevantFor:
-      "Trust and safety operations, survivor support, digital rights, online-harms response, platform accountability and user operations.",
+      "Trust and safety policy, survivor support, digital rights, online-harms response and platform accountability.",
     tags: ["NCII", "Survivor Support", "Escalations"],
     image: "/gallery/awareness-post.png",
   },
   {
     slug: "csr-communications",
     title: "CSR Communications & Media Monitoring",
-    category: "Organisational Communications",
+    category: "Organisational communications",
     role: "Communications Associate",
     audience: "Media, technology partners, civil society, schools, internal teams",
     outputs: "Campaign copy, newsletters, social posts, press materials, media monitoring, coverage summaries",
-    proof: "Ongoing media monitoring and multi-channel communications at CSR",
+    proof: "LinkedIn following grown from 7,000 to 17,500, plus annual reports and newsletters",
     context:
       "The Centre for Social Research's communications work covers gender, digital rights, online safety, digital inclusion, and social justice.",
     operationalChallenge:
@@ -286,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "samsung-members",
     title: "Samsung Members Campaigns",
-    category: "Community Operations & Product Feedback",
+    category: "Community and brand",
     role: "Community Brand Ambassador",
     audience: "Samsung Members community, product and platform teams",
     outputs: "Digital campaigns, event representation, user feedback loops, social content",
